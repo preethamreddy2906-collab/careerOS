@@ -2,11 +2,10 @@
 
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { createClient } from "@/utils/supabase/client";
+import { getSession, signIn } from "@/utils/auth";
 
 export default function LoginPage() {
   const router = useRouter();
-  const supabase = createClient();
   
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -15,12 +14,12 @@ export default function LoginPage() {
 
   useEffect(() => {
     // If already logged in, redirect to home
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session) {
+    getSession().then((sessionUser) => {
+      if (sessionUser) {
         router.push("/");
       }
     });
-  }, [router, supabase]);
+  }, [router]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,15 +28,8 @@ export default function LoginPage() {
     setIsSubmitting(true);
     setErrorMsg("");
     try {
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email,
-        password,
-      });
-      if (error) {
-        setErrorMsg(error.message);
-      } else {
-        router.push("/");
-      }
+      await signIn(email, password);
+      router.push("/");
     } catch (err: any) {
       setErrorMsg(err.message || "An unexpected error occurred.");
     } finally {

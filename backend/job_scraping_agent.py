@@ -7,7 +7,7 @@ import asyncio
 from typing import List, Dict, Any
 from groq import Groq
 from dotenv import load_dotenv
-from hindsight_helper import HindsightMemoryManager
+from memory_store import LocalMemoryManager
 
 # Add job-scout and JobSpy directories to python path
 scout_path = os.path.join(os.path.dirname(__file__), "job-scout")
@@ -31,8 +31,8 @@ from jobspy import scrape_jobs
 load_dotenv()
 
 groq_key = os.getenv("GROQ_API_KEY")
-groq_client = Groq(api_key=groq_key)
-WORKHORSE_MODEL = "llama-3.3-70b-versatile"
+groq_client = Groq(api_key=groq_key) if groq_key else None
+WORKHORSE_MODEL = "qwen/qwen3.8-27b"
 
 # Normalized Category Helper
 def classify_category(title: str, query_role: str) -> str:
@@ -56,24 +56,22 @@ def classify_category(title: str, query_role: str) -> str:
 class JobScrapingAgent:
     def __init__(self, user_id: str):
         self.user_id = user_id
-        self.mem_mgr = HindsightMemoryManager()
+        self.mem_mgr = LocalMemoryManager()
 
     async def get_user_context(self) -> Dict[str, str]:
-        """Fetch candidate profile and preferences from Hindsight memory bank."""
+        """Fetch candidate profile and preferences from local memory store."""
         await self.mem_mgr.initialize_bank()
         profile_text = ""
         preferences = ""
         
         try:
-            doc = await self.mem_mgr.client.documents.get_document(self.mem_mgr.bank_id, f"{self.user_id}_onboarding_static")
-            if doc and hasattr(doc, "original_text") and doc.original_text:
-                profile_text = doc.original_text
+            profile_text = await self.mem_mgr.get_profile_document(self.user_id)
         except Exception as e:
             print(f"[ScraperAgent] Failed to fetch onboarding static document: {e}")
             
         # Fallback to search query if direct fetch fails
         if not profile_text:
-            memories = await self.mem_mgr.recall_memories("What is my core career profile?", [f"userId:{self.user_id}"])
+            memories = await self.mem_mgr.recall_memories("What is my core career profile?", [f"userId:{self.user_id}"], user_id=self.user_id)
             if memories:
                 profile_text = "\n".join(memories)
                 
@@ -117,18 +115,18 @@ class JobScrapingAgent:
         )
         
         try:
-            loop = asyncio.get_event_loop()
-            response = await loop.run_in_executor(
-                None,
-                lambda: groq_client.chat.completions.create(
-                    messages=[
-                        {"role": "system", "content": system_prompt},
-                        {"role": "user", "content": user_prompt}
-                    ],
-                    model=WORKHORSE_MODEL,
-                    temperature=0.2,
-                    response_format={"type": "json_object"}
-                )
+            if groq_client is None:
+                raise RuntimeError("GROQ_API_KEY is not configured.")
+            response = await asyncio.to_thread(
+                groq_client.chat.completions.create,
+                messages=[
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt}
+                ],
+                model=WORKHORSE_MODEL,
+                temperature=0.2,
+                max_tokens=600,
+                response_format={"type": "json_object"}
             )
             data = json.loads(response.choices[0].message.content)
             print("[ScraperAgent] Synthesized query parameters from LLM:", data)

@@ -1,801 +1,2677 @@
 [
     {
-        "id": "scraped-jobspy-50a146f5483f",
-        "title": "Business Development & Marketing Intern - Robotics (Spain Market)",
-        "company": "AGIBOT",
-        "category": "Robotics",
-        "experience_years": 0,
-        "skills": [],
-        "description": "",
-        "location": "Remote",
-        "type": "Full-time",
-        "apply_url": "https://www.linkedin.com/jobs/view/4433334060",
-        "source": "linkedin"
-    },
-    {
-        "id": "scraped-jobspy-6c58148b368c",
-        "title": "Robotics Intern Engineer (Onsite - SG)",
-        "company": "Movel AI",
-        "category": "Robotics",
-        "experience_years": 0,
-        "skills": [],
-        "description": "",
-        "location": "Remote",
-        "type": "Full-time",
-        "apply_url": "https://www.linkedin.com/jobs/view/4432941023",
-        "source": "linkedin"
-    },
-    {
-        "id": "scraped-jobspy-72c71920975d",
-        "title": "AI And Robotics Trainer - Haryana Internship in Charkhi Dadri, Hisar, Bhiwani, Sirsa, Sonipat, Fatehabad, Jind, Gurgaon, Kurukshetra, Ambala, Faridabad, Jhajjar, Haryana, Palwal, Nuh",
-        "company": "STEMpedia",
-        "category": "Robotics",
-        "experience_years": 0,
-        "skills": [],
-        "description": "",
-        "location": "Sirsa, Haryana, India",
-        "type": "Full-time",
-        "apply_url": "https://www.linkedin.com/jobs/view/4434052824",
-        "source": "linkedin"
-    },
-    {
-        "id": "scraped-foundit-e584b77aa32c",
-        "title": "Marketing & Business Development Intern \u2013 MarkAssist (AI Sales Agent Platform) -SI",
-        "company": "Kapstag Workforce Solutions Private Limited",
-        "category": "Robotics",
-        "experience_years": 0,
-        "skills": [
-            "Intern"
-        ],
-        "description": "",
-        "location": "Hyderabad, Bengaluru, Chennai",
-        "type": "Full-time",
-        "apply_url": "https://www.foundit.in/job/marketing-business-development-intern-markassist-ai-sales-agent-platform-si-kapstag-workforce-solutions-private-limited-hyderabad-secunderabad-telangana-57061500",
-        "source": "foundit"
-    },
-    {
-        "id": "scraped-foundit-d4613715934d",
-        "title": "Marketing & Business Development Intern - Kapstag -SI",
-        "company": "Kapstag Workforce Solutions Private Limited",
-        "category": "Robotics",
-        "experience_years": 0,
-        "skills": [
-            "Intern"
-        ],
-        "description": "",
-        "location": "Hyderabad, Bengaluru, Chennai",
-        "type": "Full-time",
-        "apply_url": "https://www.foundit.in/job/marketing-business-development-intern-kapstag-si-kapstag-workforce-solutions-private-limited-hyderabad-secunderabad-telangana-57061518",
-        "source": "foundit"
-    },
-    {
-        "id": "scraped-apna-780c73d38fdc",
-        "title": "Technology Internship",
-        "company": "Eli Lilly and Company India Pvt Ltd",
-        "category": "Robotics",
-        "experience_years": 0,
-        "skills": [
-            "Freshers only"
-        ],
-        "description": "Full Time \u2022 External Apply",
-        "location": "Hyderabad",
-        "type": "Work from Office",
-        "apply_url": "https://apna.co/job/hyderabad/2026-tech-internship-hyderabad-1460145089",
-        "source": "apna"
-    },
-    {
-        "id": "scraped-foundit-d5858990bbe5",
-        "title": "Interns-Real Estate Sales",
-        "company": "Elegance Enterprises",
-        "category": "Robotics",
-        "experience_years": 0,
-        "skills": [
-            "Intern"
-        ],
-        "description": "",
-        "location": "Bengaluru, India",
-        "type": "Full-time",
-        "apply_url": "https://www.foundit.in/job/interns-real-estate-sales-elegance-enterprises-bengaluru-bangalore-57109709",
-        "source": "foundit"
-    },
-    {
-        "id": "scraped-foundit-68d2a27d4269",
-        "title": "Intern - Copywriter",
-        "company": "niyo solutions inc.",
-        "category": "Robotics",
-        "experience_years": 0,
-        "skills": [
-            "Intern"
-        ],
-        "description": "",
-        "location": "Bengaluru, India",
-        "type": "Full-time",
-        "apply_url": "https://www.foundit.in/job/intern-copywriter-niyo-solutions-inc-bengaluru-bangalore-57109456",
-        "source": "foundit"
-    },
-    {
-        "id": "scraped-foundit-4f6e0aa3325e",
-        "title": "Social Media Intern - South India",
-        "company": "KuKu",
-        "category": "Robotics",
-        "experience_years": 0,
-        "skills": [
-            "Intern"
-        ],
-        "description": "",
-        "location": "Bengaluru, India",
-        "type": "Full-time",
-        "apply_url": "https://www.foundit.in/job/social-media-intern-south-india-kuku-bengaluru-bangalore-57109446",
-        "source": "foundit"
-    },
-    {
-        "id": "scraped-foundit-3666c7ffabbf",
-        "title": "Business Development Intern",
-        "company": "skalegrow",
-        "category": "Robotics",
-        "experience_years": 0,
-        "skills": [
-            "Intern",
-            "Robotics"
-        ],
-        "description": "",
-        "location": "Bengaluru, India",
-        "type": "Full-time",
-        "apply_url": "https://www.foundit.in/job/business-development-intern-skalegrow-bengaluru-bangalore-57108660",
-        "source": "foundit"
-    },
-    {
-        "id": "scraped-foundit-13002c72979b",
-        "title": "Intern",
-        "company": "Ge Healthcare",
-        "category": "Robotics",
-        "experience_years": 0,
-        "skills": [
-            "Intern"
-        ],
-        "description": "",
-        "location": "Bengaluru, India",
-        "type": "Full-time",
-        "apply_url": "https://www.foundit.in/job/intern-ge-healthcare-bengaluru-bangalore-57108693",
-        "source": "foundit"
-    },
-    {
-        "id": "scraped-apna-241d8ecc5e7c",
-        "title": "Software/Hardware Development Intern",
-        "company": "GE Healthcare Private Limited",
-        "category": "Robotics",
-        "experience_years": 0,
-        "skills": [
-            "Freshers only"
-        ],
-        "description": "Full Time \u2022 External Apply",
-        "location": "Bengaluru/Bangalore",
-        "type": "Work from Office",
-        "apply_url": "https://apna.co/job/bengaluru/intern-1068178718",
-        "source": "apna"
-    },
-    {
-        "id": "scraped-naukri-ef9bd238e5ff",
-        "title": "Robotics Intern -Application Engineering",
-        "company": "Cynlr",
-        "category": "Robotics",
-        "experience_years": 0,
-        "skills": [],
-        "description": "",
-        "location": "Bengaluru",
-        "type": "Full-time",
-        "apply_url": "https://www.naukri.com/job-listings-robotics-intern-application-engineering-vyuti-systems-bengaluru-2-to-3-years-190625506519",
-        "source": "naukri"
-    },
-    {
-        "id": "scraped-naukri-e3d3eaa71105",
-        "title": "Intern - Robotics Software",
-        "company": "Artpark",
-        "category": "Robotics",
-        "experience_years": 0,
-        "skills": [],
-        "description": "",
-        "location": "Bengaluru",
-        "type": "Full-time",
-        "apply_url": "https://www.naukri.com/job-listings-intern-robotics-software-artpark-bengaluru-8-to-10-years-061025500981",
-        "source": "naukri"
-    },
-    {
-        "id": "scraped-naukri-a8a37dcc5cf7",
-        "title": "Robotics Software Intern",
-        "company": "Anscer Robotics",
-        "category": "Robotics",
-        "experience_years": 0,
-        "skills": [],
-        "description": "",
-        "location": "Bengaluru",
-        "type": "Full-time",
-        "apply_url": "https://www.naukri.com/job-listings-robotics-software-intern-anscer-robotics-bengaluru-0-to-1-years-090626502741",
-        "source": "naukri"
-    },
-    {
-        "id": "scraped-jobspy-97a8c2cdf2c3",
-        "title": "QA Engineer (Intern)",
-        "company": "ZiMAD",
+        "id": "scraped-jobspy-61f490bff894",
+        "title": "Software Engineer Intern",
+        "company": "Weekday (YC W21)",
         "category": "Software Engineering",
         "experience_years": 0,
         "skills": [],
-        "description": "Are you passionate about your work and want to pursue your dreams?\n\nJoin the **ZiMAD** team, and let\u2019s collaborate to create exceptional games together!\n\n**ZiMAD** is a US mobile game publisher and developer that has been at the forefront of the gaming industry since 2009. We are a dynamic multinational team, speaking 15 languages and living in 63 cities across 17 countries. With an impressive portfolio of world-class free-to-play projects, including titles like Magic Jigsaw Puzzles, Puzzle Villa, Art of Puzzles, Dominoes, and many others, we constantly push boundaries and believe that games can be more than just entertainment.\n\nWe\u2019ve forged partnerships with internationally renowned IPs (like Disney, Nickelodeon, LIFE, Sony Pictures etc.) and strive to develop games that sharpen mental well-being and deliver remarkable user experiences.\n\nWe are looking for a talented QA Engineer to join ZiMAD\u2019s Magic Jigsaw Puzzles team.\n\n**Responsibilities:**\n\n* Manually test various game projects, both large and small\n* Perform testing on mobile platforms (iOS, Android, Amazon) and PC (Windows Standalone, Unity Editor)\n* Conduct comprehensive testing of client-server game applications\n* Test game analytics services\n* Test documentation\n* Write test documentation\n* Estimate tasks\n\n**Requirements:**\n\n* Solid theoretical foundation in software testing\n* Ability to detect and document inconsistencies and bugs\n* Logical thinking and problem-solving skills\n* Ability to break down complex tasks into simpler components\n* Clear written and verbal communication skills\n* Ability to work in a team and collaborate with developers and other stakeholders\n* Ability to work with minimal supervision\n* Responsibility and strong communication skills\n* Willingness to explore new domains\n\n**Will be a plus:**\n\n* Experience testing game projects\n* Experience with bug tracking systems\n* Experience working in a SCRUM team\n* Experience with analytics, authentication, in-app purchases, and advertising\n* Understanding of Agile and Scrum, as well as DevOps processes\n* Understanding of mobile device specifications\n* Understanding of the nuances of testing across different mobile devices and platforms (iOS, Android)\n* Understanding of client-server application principles\n* Familiarity with: Git, Postman, Charles, Emulators, Logs, Android SDK tools, JSON, HTTP, encryption\n\n**We offer:**\n\n* Opportunity to work for ZiMAD, a US company with a diverse portfolio of global free-to-play (F2P) projects with a multi-million monthly user base\n* Involvement in the entire product development cycle\n* Career growth prospects within an international company\n* Remote work opportunities\n* Flexible working schedule\n* Bonuses based on the achievement of KPIs and financial results of projects\n* Paid conferences, training (including language courses), and workshops\n* Opportunity to have sessions with psychologists to improve your mental health and well-being\n* Participation in charity projects",
-        "location": "Remote, US",
-        "type": "internship",
-        "apply_url": "https://www.indeed.com/viewjob?jk=3d347ba83ebe2dd2",
-        "source": "indeed"
+        "description": "",
+        "location": "Bengaluru, Karnataka, India",
+        "type": "Full-time",
+        "apply_url": "https://www.linkedin.com/jobs/view/4453416357",
+        "source": "linkedin"
     },
     {
-        "id": "scraped-jobspy-74870909c389",
-        "title": "IT Intern-Software Engineer",
-        "company": "TDS Telecom",
+        "id": "scraped-jobspy-cc9b894b3043",
+        "title": "Software Development Intern",
+        "company": "Agile5 Technologies, Inc.",
         "category": "Software Engineering",
         "experience_years": 0,
         "skills": [],
-        "description": "Overview:\n\nAt TDS Telecom, our interns are the future of our company. We provide hands-on learning experiences in a real-world environment, helping you sharpen the skills and knowledge relevant to your field of study or career path. Our goal is to equip you for success and prepare you to compete for opportunities within our company, both now and in the future. Whether you join us immediately after your internship or return to TDS later in your career, we are committed to ensuring you leave with more experience and insight than when you started.\n\nTDS Telecom has a great opportunity for an **IT Intern\u2013Software Engineer**. If you are a hardworking and detail-oriented individual who thrives in a fast-paced team environment, then TDS has an excellent internship for you! We are seeking highly motivated, forward-thinking individuals to join and add value to our Security team. If you are seeking to gain experience and exposure in the cyber security field and general business, this position provides the perfect opportunity!\n\nAs an **IT Intern\u2013Software Engineer**, you will be mentored by subject matter experts on responsibilities such as application design and development. You will participate in team initiatives and projects using Kanban agile methodology to help manage Jira\u2019s, as well as maintaining team documentation. In this position, you will have the opportunity to thrive in a fast-pace, high-tech learning environment. Your existing problem solving, communication, and organizational skills will be expanded by learning a broad spectrum of technologies that will build a solid foundation for your career. You will evaluate leading-edge technologies and develop programs to support various products on TDS\u2019 network.\n\nThis remote internship has scheduling flexibility but has a minimum requirement of 20 hours per week.\n\nThe hourly compensation for this internship is $19.00.\n\nThis position has the ability to work remotely in any of the 40+ States in which TDS Telecom operates.\n\n**Intern Resources:**\n\nAs an intern at TDS, you'll have the opportunity to partner with seasoned professionals on high-priority company projects and day-to-day operations. During your internship, TDS offers you:\n\n* **Access to our Intern Associate Resource Group (ARG):** This group provides extra resources for your development, opportunities for internal advancement, and forums to connect with other interns across the company. Our ARG meets monthly, where you can hear about other interns\u2019 projects and engage with leaders from various teams. The group also hosts networking events to help you build valuable connections, with the goal of helping you secure full-time employment upon graduation.\n* **Prioritization of Your Professional Development:** TDS offers in-depth training to ensure you are continuously growing and developing your skills.\n* **Focus on Ethics and a Healthy Work-Life Balance:** We emphasize ethical practices and offer a business casual work environment to promote a balanced, supportive culture.\n* **Encouragement to Volunteer:** Interns are encouraged to engage in local charities, university activities, and community events, fostering personal and professional growth through meaningful contributions.\n\nResponsibilities:\n\n* Desire to apply your academic knowledge through a variety of work assignments\n* Wanting to challenge yourself to be part of the solution through creative ingenuity\n* Looking to evolve your skillset via hands-on assignments\n* Comfortable addressing issues and finding creative solutions\n* Capable of handling multiple project tasks simultaneously\n\nQualifications:\n\n**Required Qualifications:**\n\n* Must be able to complete at least 20+ working hours between Monday - Friday 8:00 AM-5:00 PM CST\n* Must be 18+ years of age\n* Currently pursuing an Associate\u2019s or Bachelor\u2019s degree in information systems, computer science, programming, business or related fields\n* Two or more semesters of related technology coursework\n\n**Other Qualifications**\n\n* Proficiency in Python, JavaScript, and React, with the ability to apply these technologies in hands-on development environments\n* Basic knowledge of Relational Database Management System (RDBMS) & SQL\n* Understanding of the Software Development Life Cycle (SDLC)\n* Experience with development tools and environments including Linux (CLI/VM), Git repositories, Jenkins, Postman, IDEs, Windows & Linux OS, and Microsoft Office\n* Basic knowledge or exposure to tools such as TOX, Bandit, Sonar, Ansible, OpenShift, or Secret Server is a plus, but not required\n* Strong verbal and written communication skills\n\nDo you meet the Required Qualifications but are unsure if your experience aligns with the Other Qualifications? We encourage you to apply! Research shows that many candidates hesitate to apply unless they meet 100% of the qualifications, even when they possess the skills and experience needed to succeed in the role. Experience and skills come in many forms, and they may not always match exactly what\u2019s listed on paper, but they can still lead to success. If you meet the Required Qualifications and believe you have the potential to thrive in this role, we encourage you to apply today!\n\n**Benefits**\n\nWe believe in taking care of our team, which is why we offer comprehensive benefits to support your health, financial well-being, and overall happiness. Our limited term associates are eligible for the following benefits:\n\n* Medical Coverage\n* Health Savings Accounts\n* 401(k) plan (if 18 or older)\n* Sick leave (10 days accrued per year for full-time and pro-rated for all other associates)\n* Employee Assistance and Wellness Programs\n\n**Who is TDS Telecom?**\n\nTDS Telecom provides high-speed internet, TV entertainment, and phone services to a diverse range of communities, including small to mid-sized urban, suburban, and rural areas across the U.S. With over 50 years of experience, TDS is committed to building and expanding fiber optic networks that bring cutting-edge connectivity to neighborhoods nationwide. Serving over 1 million connections, our mission is to create a better world by delivering innovative communication solutions that enhance the way people live, work, and connect. Visit tdstelecom.com to learn more!\n\nAt TDS, we are committed to Equal Employment Opportunity (EEO) and value the difference of backgrounds, experiences and perspectives in our workforce. We consider all qualified applicants without regard to race, color, age, religion, sex, sexual orientation, gender identity, national origin, disability, status as a protected veteran, or any other status protected by law.\n\n**Pay Transparency**\n\nThe listed pay range reflects the minimum and maximum base salary. Actual offers will be based on factors such as skills, qualifications, experience, location, and role-specific competencies. Some positions may also offer additional compensation, such as bonuses or equity awards.\n\nPay Range (Hr./Yr.): $0.00/Hr. - $0.00/Hr.",
+        "description": "**About Agile5**: Agile5 Technologies, Inc., is a Woman-Owned Small Business (WOSB) and Information Technology (IT) services firm that specializes in the design, development, testing, integration, and maintenance of enterprise software systems. We believe our employees are the company\u2019s most valuable asset. We are invested in seeing our employees grow in their careers, while maintaining a work/life balance. We are consistently searching for skilled, energetic, and driven Software Development Interns to join our team.\n\n**Description**: Software Development Interns will work alongside and be mentored by Agile5\u2019s highly skilled development team. Successful candidates will assist in designing and implementing innovative solutions on projects vital to Agile5 and our customers. They will be introduced to industry-leading software tools to help troubleshoot issues related to software, develop and implement enhancements, test software, and develop and deploy fixes.\n\n**Software Development Interns will assist with these job duties:**\n\n* Design, develop, enhance, debug, implement, and maintain software\n* Troubleshoot system problems and issues related to software and develop fixes\n* Code software to adhere to designs supporting business requirements and customers\n* Consult with project teams and end users to identify software requirements and enhancements\n* Resolve problems with software developed and respond to suggestions for enhancements and improvements\n* Perform other duties as assigned\n\n**Security Clearance Requirements**: None required upon applying, but desire and ability to undergo extensive background check and obtain future security clearance is highly preferred. Must be a U.S. citizen to apply.\n\n**Education Requirements:** Pursuing a degree in computer science, computer engineering, information technology, mathematics, or closely related field\n\n**Desired Skills / Qualifications**: Java, Python; ability to research and learn both independently and as part of a team; must have reliable Internet access\n\n**Location**: Remote with occasional travel required to Fairmont, WV\n\n**Status**: Part time or full time depending on schedule\n\n**Schedule**: Varies; Agile5 provides flexible scheduling for interns looking to work during school semesters as well as the summer\n\n**Physical Requirements**: Must be able to remain in a stationary position for long durations of time. Also, must be able to continuously operate a computer and other office productivity machinery.\n\n**Travel Required**: Occasional travel required to Fairmont, WV\n\nThis job description is subject to change at any time.\n\nWe are an equal opportunity employer, and all qualified applicants will receive consideration for employment without regard to race, color, religion, sex, national origin, disability status, protected veteran status, or any other characteristic protected by law.",
         "location": "Remote, US",
         "type": "parttime, fulltime, internship",
-        "apply_url": "https://www.indeed.com/viewjob?jk=6ffb00e792528732",
+        "apply_url": "https://www.indeed.com/viewjob?jk=4ac6a7f5fd344493",
         "source": "indeed"
     },
     {
-        "id": "scraped-apna-d98cb805309d",
-        "title": "Software Engineering Intern (PhD Level)",
-        "company": "Google India Pvt Ltd",
+        "id": "scraped-jobspy-29d6eb80ef0d",
+        "title": "2027 Summer Internship Program - Software Engineer",
+        "company": "CareSource",
         "category": "Software Engineering",
         "experience_years": 0,
-        "skills": [
-            "Freshers only"
-        ],
-        "description": "Full Time \u2022 External Apply",
-        "location": "Hyderabad",
-        "type": "Work from Office",
-        "apply_url": "https://apna.co/job/hyderabad/software-engineering-phd-intern-summer-2026-1841432366",
-        "source": "apna"
+        "skills": [],
+        "description": "**Internship Program**\n\n  \n\nThe CareSource Intern is responsible for providing support on special projects, initiatives, and specific activities which will vary by assignment. We offer a 12-week, paid summer internship program for college students who want to separate themselves from the pack. This is an exciting opportunity to obtain real-world experience and prepare yourself for your career after college. The program offers:\n\n* The opportunity to work on projects that truly impact the company\n* Journey-to-the-Job seminars with CareSource leaders to network and learn about their career paths\n* An assigned mentor and access to former interns who earned full-time positions with CareSource\n* An opportunity to test what you have learned and discover where you want to go\nThe satisfaction of working with smart and motivated people while building new skills  \n\n  \n\n**Essential Functions:**\n\n* Pursuing a Bachelor\u2019s or Master\u2019s degree in Computer Science, Data Science, Information Systems, Software Engineering, or a related field.\n* Basic knowledge of SQL and relational databases, with exposure to Python, Java, or another programming/scripting language.\n* Familiarity with APIs, JSON, and software development concepts, with an interest in AI/ML, Generative AI, data engineering, automation, or software testing.\nStrong analytical and problem-solving skills, with a willingness to learn new technologies and collaborate effectively in a team environment.  \n\n  \n\n**Education and Experience:**\n\n* High School Diploma or equivalent is required\nCurrent college / university student in an accredited degree program or graduated within the last 6 months is required  \n\n  \n\n**Competencies, Knowledge and Skills:**\n\n* Proficient with Microsoft Office Suite to include Outlook, Word, Excel and PowerPoint\n* Good written and verbal communication skills\n* Ability to work in a fast-paced environment\n* Ability to work independently and within a team environment\n* Effective listening and critical thinking skills\n* Dependable, flexible and ability to maintain confidential information\nEffective problem-solving skills with attention to detail  \n\n  \n\n**Licensure and Certification:**\n\nNone  \n\n  \n\n**Working Conditions:**\n\n* General office environment; may be required to sit or stand for extended periods of time\n\n* Personalized orientation and mentoring programs\n* Company and job-specific training\n* Feedback opportunities throughout your first 90 days\n* Inclusive culture with employee resource groups\n* Flexible work environment with remote opportunities and paid volunteer hours\n* Performance and personal growth goals with defined success metrics\n* Ongoing feedback process with your manager to discuss your progress and identify actions for continued growth\n* Potential for internal and external training and development programs, stretch assignments, expanded responsibilities an d more\n\n**Compensation Range:**\n\n$41,200.00 - $66,000.00\n\nCareSource takes into consideration a combination of a candidate\u2019s education, training, and experience as well as the position\u2019s scope and complexity, the discretion and latitude required for the role, and other external and internal data when establishing a salary level. In addition to base compensation, you may qualify for a bonus tied to company and individual performance. We are highly invested in every employee\u2019s total well-being and offer a substantial and comprehensive total rewards package.\n\n**Compensation Type (hourly/salary):**\n\nHourly\n\n**Organization Level Competencies**\n\n* Fostering a Collaborative Workplace Culture\n* Cultivate Partnerships\n* Develop Self and Others\n* Drive Execution\n* Influence Others\n* Pursue Personal Excellence\n* Understand the Business\n\n  \n\n**This job description is not all inclusive. CareSource reserves the right to amend this job description at any time. CareSource is an Equal Opportunity Employer. We are dedicated to fostering an environment of belonging that welcomes and supports individuals of all backgrounds.**\n-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\n\n#LI-JH1  \n  \nBrand=CareSource",
+        "location": "Remote, US",
+        "type": "fulltime",
+        "apply_url": "https://www.indeed.com/viewjob?jk=fc9d280e512915fd",
+        "source": "indeed"
     },
     {
-        "id": "scraped-apna-57b5bcffab1c",
+        "id": "scraped-naukri-313ab6db1c51",
+        "title": "Mobile Automation Intern",
+        "company": "MSE Technology",
+        "category": "Software Engineering",
+        "experience_years": 0,
+        "skills": [],
+        "description": "",
+        "location": "Bengaluru",
+        "type": "Full-time",
+        "apply_url": "https://www.naukri.com/job-listings-mobile-automation-intern-mse-technology-bengaluru-0-to-1-years-031226503596",
+        "source": "naukri"
+    },
+    {
+        "id": "scraped-naukri-3361a66b5482",
+        "title": "Intern- Video Engineering",
+        "company": "fox Corporation",
+        "category": "Software Engineering",
+        "experience_years": 0,
+        "skills": [],
+        "description": "",
+        "location": "Bengaluru",
+        "type": "Full-time",
+        "apply_url": "https://www.naukri.com/job-listings-intern-video-engineering-fox-corporation-bengaluru-0-to-2-years-021226501774",
+        "source": "naukri"
+    },
+    {
+        "id": "scraped-naukri-5cecebc74cf1",
+        "title": "Software Engineer, Intern",
+        "company": "Quizizz",
+        "category": "Software Engineering",
+        "experience_years": 0,
+        "skills": [],
+        "description": "",
+        "location": "Bengaluru",
+        "type": "Full-time",
+        "apply_url": "https://www.naukri.com/job-listings-software-engineer-intern-quizizz-inc-bengaluru-0-to-3-years-021226502095",
+        "source": "naukri"
+    },
+    {
+        "id": "scraped-naukri-a75f21a5b267",
         "title": "Software Engineering Intern",
-        "company": "Google India Pvt Ltd",
-        "category": "Software Engineering",
-        "experience_years": 0,
-        "skills": [
-            "Freshers only"
-        ],
-        "description": "Full Time \u2022 External Apply",
-        "location": "Hyderabad",
-        "type": "Work from Office",
-        "apply_url": "https://apna.co/job/hyderabad/software-engineering-intern-summer-2027-1476127240",
-        "source": "apna"
-    },
-    {
-        "id": "scraped-apna-56a7e9fa26ec",
-        "title": "Software Engineering Intern",
-        "company": "Google India Pvt Ltd",
-        "category": "Software Engineering",
-        "experience_years": 0,
-        "skills": [
-            "Freshers only"
-        ],
-        "description": "Full Time \u2022 External Apply",
-        "location": "Hyderabad",
-        "type": "Work from Office",
-        "apply_url": "https://apna.co/job/hyderabad/software-engineering-intern-masters-summer-2026-1477393950",
-        "source": "apna"
-    },
-    {
-        "id": "scraped-naukri-8065606393fa",
-        "title": "Software Engineer Intern",
-        "company": "Electronic Arts",
-        "category": "Software Engineering",
-        "experience_years": 0,
-        "skills": [],
-        "description": "",
-        "location": "Hyderabad",
-        "type": "Full-time",
-        "apply_url": "https://www.naukri.com/job-listings-software-engineer-intern-electronic-arts-hyderabad-0-to-1-years-250626505821",
-        "source": "naukri"
-    },
-    {
-        "id": "scraped-apna-c764dba8eaab",
-        "title": "Software Development Intern",
-        "company": "GE Healthcare Private Limited",
-        "category": "Software Engineering",
-        "experience_years": 0,
-        "skills": [
-            "Freshers only"
-        ],
-        "description": "Full Time \u2022 External Apply",
-        "location": "Bengaluru/Bangalore",
-        "type": "Work from Office",
-        "apply_url": "https://apna.co/job/bengaluru/software-intern-1037583363",
-        "source": "apna"
-    },
-    {
-        "id": "scraped-apna-d977f2fb49b6",
-        "title": "Software Development Intern",
-        "company": "GE Healthcare Private Limited",
-        "category": "Software Engineering",
-        "experience_years": 0,
-        "skills": [
-            "Freshers only"
-        ],
-        "description": "Full Time \u2022 External Apply",
-        "location": "Bengaluru/Bangalore",
-        "type": "Work from Office",
-        "apply_url": "https://apna.co/job/bengaluru/intern-1040392778",
-        "source": "apna"
-    },
-    {
-        "id": "scraped-apna-5e5ad395e465",
-        "title": "Software Engineering Intern",
-        "company": "Walmart India Pvt Ltd",
-        "category": "Software Engineering",
-        "experience_years": 0,
-        "skills": [
-            "Freshers only"
-        ],
-        "description": "Full Time \u2022 External Apply",
-        "location": "Bengaluru/Bangalore",
-        "type": "Work from Office",
-        "apply_url": "https://apna.co/job/bengaluru/ind-grad-intern-no-work-experience-1034152804",
-        "source": "apna"
-    },
-    {
-        "id": "scraped-apna-148933e96d5c",
-        "title": "Technology and AI Software Engineering Intern",
-        "company": "Eli Lilly and Company India Pvt Ltd",
-        "category": "Software Engineering",
-        "experience_years": 0,
-        "skills": [
-            "Freshers only"
-        ],
-        "description": "Full Time \u2022 External Apply",
-        "location": "Bengaluru/Bangalore",
-        "type": "Work from Office",
-        "apply_url": "https://apna.co/job/bengaluru/intern-ibu-technology-ai-and-software-engineering-1275897948",
-        "source": "apna"
-    },
-    {
-        "id": "scraped-apna-aa3e4aa1832b",
-        "title": "Software Engineering Intern",
-        "company": "Stryker India Private Limited",
-        "category": "Software Engineering",
-        "experience_years": 0,
-        "skills": [
-            "Freshers only"
-        ],
-        "description": "Full Time \u2022 External Apply",
-        "location": "Bengaluru/Bangalore",
-        "type": "Work from Office",
-        "apply_url": "https://apna.co/job/bengaluru/intern-1120980009",
-        "source": "apna"
-    },
-    {
-        "id": "scraped-naukri-b745001cd9e8",
-        "title": "Software Development Intern",
-        "company": "Skypoint Cloud",
+        "company": "Articulus Surgical",
         "category": "Software Engineering",
         "experience_years": 0,
         "skills": [],
         "description": "",
         "location": "Bengaluru",
         "type": "Full-time",
-        "apply_url": "https://www.naukri.com/job-listings-software-development-intern-skypoint-cloud-bengaluru-0-to-5-years-260626502810",
+        "apply_url": "https://www.naukri.com/job-listings-software-engineering-intern-articulus-surgical-bengaluru-0-to-1-years-011226501861",
         "source": "naukri"
     },
     {
-        "id": "scraped-naukri-9c4ef77dd5d6",
-        "title": "Internship - Software Testing",
-        "company": "Aabasoft Technologies",
+        "id": "scraped-naukri-3ad73b22621b",
+        "title": "Intern Bachelors Software Eng",
+        "company": "Sparta Systems",
         "category": "Software Engineering",
         "experience_years": 0,
         "skills": [],
         "description": "",
         "location": "Bengaluru",
         "type": "Full-time",
-        "apply_url": "https://www.naukri.com/job-listings-internship-software-testing-aabasoft-bengaluru-0-to-1-years-240626500630",
+        "apply_url": "https://www.naukri.com/job-listings-intern-bachelors-software-eng-spartasystems-bengaluru-0-to-3-years-301126501452",
         "source": "naukri"
     },
     {
-        "id": "scraped-naukri-ee99b3cb2f74",
-        "title": "Web Developer Intern",
-        "company": "Unico International",
+        "id": "scraped-glassdoor-16fc123b1a14",
+        "title": "Intern- Video Engineering",
+        "company": "Fox Corporation",
         "category": "Software Engineering",
         "experience_years": 0,
         "skills": [],
         "description": "",
         "location": "Bengaluru",
         "type": "Full-time",
-        "apply_url": "https://www.naukri.com/job-listings-web-developer-intern-unico-international-pvt-ltd-bengaluru-0-to-1-years-250626501989",
-        "source": "naukri"
-    },
-    {
-        "id": "scraped-naukri-8309c6f1242f",
-        "title": "Internship - Software Development (.Net)",
-        "company": "Aabasoft Technologies",
-        "category": "Software Engineering",
-        "experience_years": 0,
-        "skills": [],
-        "description": "",
-        "location": "Bengaluru",
-        "type": "Full-time",
-        "apply_url": "https://www.naukri.com/job-listings-internship-software-development-net-aabasoft-bengaluru-0-to-2-years-240626500758",
-        "source": "naukri"
-    },
-    {
-        "id": "scraped-naukri-c3c29307f03d",
-        "title": "Software Developer Intern",
-        "company": "Loylty Rewardz Management",
-        "category": "Software Engineering",
-        "experience_years": 0,
-        "skills": [],
-        "description": "",
-        "location": "Bengaluru",
-        "type": "Full-time",
-        "apply_url": "https://www.naukri.com/job-listings-software-developer-intern-loylty-rewardz-management-bengaluru-0-to-1-years-260626020922",
-        "source": "naukri"
-    },
-    {
-        "id": "scraped-glassdoor-27b9dcf63161",
-        "title": "Intern - Flood Modelling",
-        "company": "AtkinsR\u00e9alis",
-        "category": "Software Engineering",
-        "experience_years": 0,
-        "skills": [],
-        "description": "",
-        "location": "Bengaluru",
-        "type": "Full-time",
-        "apply_url": "https://www.glassdoor.co.in/job-listing/intern-flood-modelling-atkinsr\u00e9alis-JV_IC2940587_KO0,22_KE23,35.htm?jl=1010180497451",
+        "apply_url": "https://www.glassdoor.co.in/job-listing/intern-video-engineering-fox-corporation-JV_IC2940587_KO0,24_KE25,40.htm?jl=1010341466521",
         "source": "glassdoor"
     },
     {
-        "id": "scraped-glassdoor-867223ffae61",
+        "id": "scraped-glassdoor-47849cb74157",
         "title": "Full Stack Developer Intern",
-        "company": "Exdera",
+        "company": "Richpanel",
         "category": "Full Stack Development",
         "experience_years": 0,
         "skills": [],
         "description": "",
-        "location": "India",
+        "location": "Bengaluru",
         "type": "Full-time",
-        "apply_url": "https://www.glassdoor.co.in/job-listing/full-stack-developer-intern-exdera-JV_KO0,27_KE28,34.htm?jl=1010180626459",
+        "apply_url": "https://www.glassdoor.co.in/job-listing/full-stack-developer-intern-richpanel-JV_IC2940587_KO0,27_KE28,37.htm?jl=1010341530850",
         "source": "glassdoor"
     },
     {
-        "id": "scraped-jobspy-d1bdbc05220b",
+        "id": "scraped-jobspy-9b76b80795da",
         "title": "Software Engineer Intern",
-        "company": "Silvermine Group",
+        "company": "TOMIA",
+        "category": "Software Engineering",
+        "experience_years": 0,
+        "skills": [],
+        "description": "",
+        "location": "Bengaluru",
+        "type": "Full-time",
+        "apply_url": "https://www.linkedin.com/jobs/view/4494829915",
+        "source": "linkedin"
+    },
+    {
+        "id": "scraped-jobspy-51f663177a10",
+        "title": "Full Stack Developer Intern",
+        "company": "Richpanel",
+        "category": "Full Stack Development",
+        "experience_years": 0,
+        "skills": [],
+        "description": "",
+        "location": "Bengaluru, Karnataka, India",
+        "type": "Full-time",
+        "apply_url": "https://www.linkedin.com/jobs/view/4496762236",
+        "source": "linkedin"
+    },
+    {
+        "id": "scraped-jobspy-55c0a9a47866",
+        "title": "Full Stack Developer Intern",
+        "company": "GreedyGame",
+        "category": "Full Stack Development",
+        "experience_years": 0,
+        "skills": [],
+        "description": "",
+        "location": "Bengaluru, Karnataka, India",
+        "type": "Full-time",
+        "apply_url": "https://www.linkedin.com/jobs/view/4496298915",
+        "source": "linkedin"
+    },
+    {
+        "id": "scraped-jobspy-05bf4057db11",
+        "title": "Software Engineer Intern \u2013 Content & Marketing Solutions",
+        "company": "Reckonsys Tech Labs",
         "category": "Software Engineering",
         "experience_years": 0,
         "skills": [],
         "description": "",
         "location": "Bengaluru, Karnataka, India",
         "type": "Full-time",
-        "apply_url": "https://www.linkedin.com/jobs/view/4431874346",
+        "apply_url": "https://www.linkedin.com/jobs/view/4495468369",
         "source": "linkedin"
     },
     {
-        "id": "scraped-jobspy-a6afea2ecd8f",
-        "title": "SDE Intern (Founding Team) | AI x Developer Tools | Remote",
-        "company": "Repowise",
+        "id": "scraped-jobspy-44d9c295df2f",
+        "title": "Software Engineer Intern",
+        "company": "Bluebex",
         "category": "Software Engineering",
         "experience_years": 0,
         "skills": [],
         "description": "",
         "location": "Bengaluru, Karnataka, India",
         "type": "Full-time",
-        "apply_url": "https://www.linkedin.com/jobs/view/4432624024",
+        "apply_url": "https://www.linkedin.com/jobs/view/4497118954",
         "source": "linkedin"
     },
     {
-        "id": "scraped-jobspy-97e18831bd03",
-        "title": "AI/ML Engineer \u2014 GTM Automation - Intern",
-        "company": "Aptasentry",
-        "category": "Machine Learning",
-        "experience_years": 0,
-        "skills": [],
-        "description": "**Company:** Aptasentry (hr@aptasentry.ai)  \n**Employment Type:** Full-time internship  \n**Location:** [Remote / On-site / Hybrid]\n\n**About the Role**\n\nAptasentry is seeking an **AI/ML Engineer** to design, build, and deploy intelligent automation systems that strengthen our go-to-market (GTM) operations. You will work across data, AI models, integrations, and internal workflows to automate activities such as lead research, segmentation, outreach personalization, campaign optimization, sales enablement, and performance reporting.\n\n**Responsibilities**\n\n* Build AI-powered workflows to automate and improve GTM processes across sales, marketing, and customer success.\n* Develop systems for lead enrichment, scoring, segmentation, intent analysis, and account prioritization.\n* Create AI-based tools for personalized outreach, content generation, follow-up workflows, and campaign support.\n* Design and integrate LLM-based applications, prompt workflows, retrieval systems, and agentic automations where appropriate.\n* Connect internal systems with CRMs, marketing platforms, analytics tools, and third-party APIs.\n* Build data pipelines to collect, clean, structure, and analyze GTM data.\n* Develop, test, deploy, and monitor machine-learning models and AI services.\n* Establish evaluation methods for automation quality, accuracy, business impact, and safety.\n* Collaborate with sales, marketing, product, and engineering teams to identify high-value automation opportunities.\n* Document systems, workflows, models, and operational processes.\n\n**Requirements**\n\n* Strong proficiency in Python.\n* Experience building and deploying machine-learning or AI-powered applications.\n* Familiarity with LLMs, prompt engineering, RAG, embeddings, vector databases, and AI agents.\n* Experience integrating APIs, webhooks, CRMs, and SaaS platforms.\n* Understanding of data pipelines, SQL, data modeling, and analytics.\n* Familiarity with cloud infrastructure, preferably AWS.\n* Experience with Docker, Git, and production software-development practices.\n* Strong analytical thinking and the ability to translate business workflows into reliable technical systems.\n\n**Preferred Qualifications**\n\n* Experience with GTM tools such as HubSpot, Salesforce, Apollo, Clay, Outreach, Salesloft, Marketo, or similar platforms.\n* Experience with orchestration and automation tools such as n8n, Zapier, Make, Airflow, or Prefect.\n* Familiarity with FastAPI, Django, Flask, LangChain, LlamaIndex, or comparable frameworks.\n* Experience implementing monitoring, evaluation, and guardrails for LLM applications.\n* Knowledge of AWS services such as Lambda, ECS, S3, RDS, Bedrock, SageMaker, Step Functions, and CloudWatch.\n\n**What Success Looks Like**\n\n* Repetitive GTM work is converted into dependable automated workflows.\n* Sales and marketing teams receive more useful, better-prioritized leads and insights.\n* Outreach and campaign processes become faster, more personalized, and measurable.\n* AI systems are secure, monitored, documented, and connected to clear business outcomes.\n\n**How to Apply**\n\nPlease submit your resume, GitHub or portfolio links, and examples of AI, machine-learning, automation, data, or GTM-related projects to **hr@aptasentry.ai**\n\nPay: From $10.00 per hour\n\nWork Location: Remote",
-        "location": "Remote, US",
-        "type": "internship",
-        "apply_url": "https://www.indeed.com/viewjob?jk=e7cf1eac3e10df55",
-        "source": "indeed"
-    },
-    {
-        "id": "scraped-shine-0cbc1648be0c",
-        "title": "Trainee or Assistant - QA IPQA",
-        "company": "SMS Pharmaceuticals Limited",
-        "category": "Machine Learning",
-        "experience_years": 0,
-        "skills": [
-            "QA",
-            "IPQA"
-        ],
-        "description": "Apply for Trainee or Assistant - QA IPQA Job in Hyderabad at SMS Pharmaceuticals Limited. Check salary, experience, eligibility, job details, and apply online with Drlogy. Apply for Trainee or Assistant - QA IPQA Job in Hyderabad at SMS Pharmaceuticals Limited. Check salary, experience, eligibility, job details, and apply online with Drlogy.",
-        "location": "Hyderabad",
-        "type": "Full-time",
-        "apply_url": "https://www.shine.com/jobs/trainee-or-assistant-qa-ipqa/sms-pharmaceuticals-limited/19170172",
-        "source": "shine"
-    },
-    {
-        "id": "scraped-apna-481f0844cbda",
-        "title": "AI/ML Development Intern",
-        "company": "Infor India Pvt Ltd",
-        "category": "Machine Learning",
-        "experience_years": 0,
-        "skills": [
-            "Freshers only"
-        ],
-        "description": "Full Time \u2022 External Apply",
-        "location": "Hyderabad",
-        "type": "Work from Office",
-        "apply_url": "https://apna.co/job/hyderabad/development-intern-1944800770",
-        "source": "apna"
-    },
-    {
-        "id": "scraped-apna-6dae9a3d0a12",
-        "title": "AI/ML Intern",
-        "company": "Diebold Nixdorf India Pvt Ltd",
-        "category": "Machine Learning",
-        "experience_years": 0,
-        "skills": [
-            "Freshers only"
-        ],
-        "description": "Full Time \u2022 External Apply",
-        "location": "Hyderabad",
-        "type": "Work from Office",
-        "apply_url": "https://apna.co/job/hyderabad/technology-solutions-intern-apprentice-1561789225",
-        "source": "apna"
-    },
-    {
-        "id": "scraped-naukri-3f2d77cd9df1",
-        "title": "QA Engineer Intern",
-        "company": "Statnetics",
-        "category": "Machine Learning",
-        "experience_years": 0,
-        "skills": [],
-        "description": "",
-        "location": "Hyderabad, Kolkata, Mumbai, New Delhi, Pune, Chennai, Bengaluru",
-        "type": "Full-time",
-        "apply_url": "https://www.naukri.com/job-listings-qa-engineer-intern-statnetics-dsoft-pvt-ltd-kolkata-mumbai-new-delhi-hyderabad-pune-chennai-bengaluru-0-to-1-years-280324500875",
-        "source": "naukri"
-    },
-    {
-        "id": "scraped-naukri-cffe7e3536b3",
-        "title": "AI/ML Trainee Internship",
-        "company": "360DigiTMG",
-        "category": "Machine Learning",
-        "experience_years": 0,
-        "skills": [],
-        "description": "",
-        "location": "Hyderabad",
-        "type": "Full-time",
-        "apply_url": "https://www.naukri.com/job-listings-ai-ml-trainee-internship-360digitmg-hyderabad-0-to-4-years-180825503971",
-        "source": "naukri"
-    },
-    {
-        "id": "scraped-naukri-80b1fb00310e",
-        "title": "AI ML Intern",
-        "company": "Blitzenx",
-        "category": "Machine Learning",
-        "experience_years": 0,
-        "skills": [],
-        "description": "",
-        "location": "Hyderabad",
-        "type": "Full-time",
-        "apply_url": "https://www.naukri.com/job-listings-ai-ml-intern-blitzenx-rapid-consulting-services-hyderabad-0-to-2-years-020725505865",
-        "source": "naukri"
-    },
-    {
-        "id": "scraped-naukri-a1798ac68029",
-        "title": "Software Engineer Intern",
-        "company": "Electronic Arts",
-        "category": "Machine Learning",
-        "experience_years": 0,
-        "skills": [],
-        "description": "",
-        "location": "Hyderabad",
-        "type": "Full-time",
-        "apply_url": "https://www.naukri.com/job-listings-software-engineer-intern-electronic-arts-hyderabad-0-to-1-years-250626505822",
-        "source": "naukri"
-    },
-    {
-        "id": "scraped-shine-65b402330097",
-        "title": "Cloud Engineer Intern",
-        "company": "Globant India",
-        "category": "Machine Learning",
-        "experience_years": 0,
-        "skills": [
-            "Build",
-            "Engineering",
-            "Cloud Engineer",
-            "Test",
-            "Improve"
-        ],
-        "description": "As a Cloud Engineer Intern at Globant India in Bengaluru (Koramangala), you will have the opportunity to engage in hands-on work, receive mentorship, and gain exposure to modern engineering practices. You will be actively involved in building, testing, and enhancing real products, all while gaining insight into the operations of a large engineering organization. This internship is designed to be beneficial for both students and recent graduates, providing a valuable learning experience. Applications for this role are continuously reviewed through the official careers page, so it is advisable to apply early. **Key Responsibilities:** - Engage in hands-on work related to cloud engineering tasks - Receive mentorship and guidance from experienced professionals - Collaborate with teams to bu...",
-        "location": "Bangalore",
-        "type": "Full-time",
-        "apply_url": "https://www.shine.com/jobs/cloud-engineer-intern/globant-india/19163974",
-        "source": "shine"
-    },
-    {
-        "id": "scraped-shine-77e145cda592",
-        "title": "Management Trainee",
-        "company": "OPTIVAL HEALTH SOLUTIONS PRIVATE LIMITED",
-        "category": "Machine Learning",
-        "experience_years": 0,
-        "skills": [
-            "store management",
-            "retail",
-            "fresher"
-        ],
-        "description": "Greetings from MedPlus Health Services Limited! Apply Here: https://forms.gle/zqN5fTaUXQR1k2dQ8 MBA graduates (2024/2025/2026) with 03 years of experience are invited to apply. Role: Store Manager Large Format Stores * Store-based role (Operations, Sales, Inventory & Team Management) * Lead a team of 1516 members * 23 years store learning phase with excellent growth opportunities CTC: 5.03 LPA (Gross 36,000/month) Training: 45 days at Hyderabad Agreement: 2 Years Locations: Tamil Nadu | AP | Telangana | Karnataka | Kerala | West Bengal Selection: Offline Written Test + Operations Rounds + HR Round Immediate joiners preferred. Apply Here: https://forms.gle/zqN5fTaUXQR1k2dQ8 Regards: Sharanya.k",
-        "location": "Bangalore, Chennai, Vijayawada, Hyderabad +3",
-        "type": "Full-time",
-        "apply_url": "https://www.shine.com/jobs/management-trainee/optival-health-solutions-private-limited/19164090",
-        "source": "shine"
-    },
-    {
-        "id": "scraped-shine-c8b5abee00aa",
-        "title": "AI/ML Engineer Intern at Walmart Global Tech",
-        "company": "Walmart Global Tech",
+        "id": "seed-1",
+        "title": "Computer Vision / ML Intern",
+        "company": "TechNova AI",
         "category": "Machine Learning",
         "experience_years": 0,
         "skills": [
             "Python",
-            "Machine Learning",
-            "Deep Learning"
+            "PyTorch",
+            "YOLO",
+            "Computer Vision",
+            "Explainable AI"
         ],
-        "description": "Walmart Global Tech is hiring a AI/ML Engineer Intern in Bengaluru a hands-on internship for students and freshers who want real experience building, training and evaluating machine-learning models alongside experienced engineers. You'll work with Python, Machine Learning, Deep Learning and more, collaborating across the team and learning how Walmart Global Tech ships at scale. Key areas: assist in building, training and evaluating ml/ai models; support data collection, cleaning and feature engineering; help run experiments and track model performance. This is a verified opening click Apply Now to apply on Walmart Global Tech's official careers page. Walmart Global Tech is hiring a AI/ML Engineer Intern in Bengaluru a hands-on internship for students and freshers who want real experienc...",
-        "location": "Bangalore",
-        "type": "Full-time",
-        "apply_url": "https://www.shine.com/jobs/ai-ml-engineer-intern-at-walmart-global-tech/walmart-global-tech/19166303",
-        "source": "shine"
+        "description": "We are seeking a Computer Vision / ML Intern to help us implement advanced object detection pipelines. You will work with PyTorch, YOLO, and Python. A key area of focus will be integrating Explainable AI methods to interpret neural network decisions.",
+        "location": "San Francisco, CA (Hybrid)",
+        "type": "Internship"
     },
     {
-        "id": "scraped-apna-4eb87afc4c8b",
-        "title": "Artificial Intelligence and Machine Learning Intern",
-        "company": "HARMAN India International Pvt Ltd (JBL)",
-        "category": "Machine Learning",
-        "experience_years": 0,
-        "skills": [
-            "Freshers only"
-        ],
-        "description": "Full Time \u2022 External Apply",
-        "location": "Bengaluru/Bangalore",
-        "type": "Work from Office",
-        "apply_url": "https://apna.co/job/bengaluru/ai-ml-intern-ready-care-1127572771",
-        "source": "apna"
-    },
-    {
-        "id": "scraped-apna-3bc3fece6090",
-        "title": "AI and Data Science Intern",
-        "company": "Philips",
-        "category": "Machine Learning",
-        "experience_years": 0,
-        "skills": [
-            "Freshers only"
-        ],
-        "description": "Full Time \u2022 External Apply",
-        "location": "Bengaluru/Bangalore",
-        "type": "Work from Office",
-        "apply_url": "https://apna.co/job/bengaluru/intern-ai-and-data-science-1949776860",
-        "source": "apna"
-    },
-    {
-        "id": "scraped-apna-1d3b785609fe",
-        "title": "Research Sciences Intern",
-        "company": "Microsoft Corporation India Pvt Ltd.",
-        "category": "Machine Learning",
-        "experience_years": 0,
-        "skills": [
-            "Freshers only"
-        ],
-        "description": "Full Time \u2022 External Apply",
-        "location": "Bengaluru/Bangalore",
-        "type": "Work from Office",
-        "apply_url": "https://apna.co/job/bengaluru/research-sciences-intern-1594097598",
-        "source": "apna"
-    },
-    {
-        "id": "scraped-naukri-695a4623bc5c",
-        "title": "Data Scientist Intern",
-        "company": "Citriot",
-        "category": "Machine Learning",
-        "experience_years": 0,
-        "skills": [],
-        "description": "",
-        "location": "Bengaluru",
-        "type": "Full-time",
-        "apply_url": "https://www.naukri.com/job-listings-data-scientist-intern-citriot-bengaluru-0-to-2-years-240626505396",
-        "source": "naukri"
-    },
-    {
-        "id": "scraped-naukri-ced561a5c022",
-        "title": "Associate Machine Learning Engineer Internship",
-        "company": "Pragyashal",
-        "category": "Machine Learning",
-        "experience_years": 0,
-        "skills": [],
-        "description": "",
-        "location": "Bengaluru",
-        "type": "Full-time",
-        "apply_url": "https://www.naukri.com/job-listings-associate-machine-learning-engineer-internship-pragyashal-bengaluru-0-to-1-years-010925502315",
-        "source": "naukri"
-    },
-    {
-        "id": "scraped-naukri-b84eea91290a",
-        "title": "Data Engineering Intern",
-        "company": "Hdfc Securities",
-        "category": "Machine Learning",
-        "experience_years": 0,
-        "skills": [],
-        "description": "",
-        "location": "Bengaluru",
-        "type": "Full-time",
-        "apply_url": "https://www.naukri.com/job-listings-data-engineering-intern-hdfc-securities-bengaluru-0-to-1-years-120626003433",
-        "source": "naukri"
-    },
-    {
-        "id": "scraped-jobspy-6ffab703e1c8",
-        "title": "Artificial Intelligence (AI) Internship in Bangalore",
-        "company": "Goodwind Technologies Private Limited",
-        "category": "Machine Learning",
-        "experience_years": 0,
-        "skills": [],
-        "description": "",
-        "location": "Bengaluru, Karnataka, India",
-        "type": "Full-time",
-        "apply_url": "https://www.linkedin.com/jobs/view/4433530647",
-        "source": "linkedin"
-    },
-    {
-        "id": "scraped-foundit-d8a5461037ec",
-        "title": "Medical Simulation Intern",
-        "company": "SmartWinnr",
+        "id": "seed-2",
+        "title": "Robotics Software Engineer Intern",
+        "company": "RoboWorks Systems",
         "category": "Robotics",
         "experience_years": 0,
         "skills": [
-            "Intern"
+            "C++",
+            "ROS",
+            "Kinematics",
+            "Python",
+            "Linux"
         ],
-        "description": "",
-        "location": "Hyderabad, India",
-        "type": "Full-time",
-        "apply_url": "https://www.foundit.in/job/medical-simulation-intern-smartwinnr-hyderabad-secunderabad-telangana-56900020",
-        "source": "foundit",
-        "starred": true
+        "description": "RoboWorks is looking for a Robotics Software Engineer Intern. You will design kinematics control algorithms, work with ROS, program in C++, and test modules in physical simulation platforms.",
+        "location": "Boston, MA (On-site)",
+        "type": "Internship"
     },
     {
-        "id": "scraped-foundit-ad14760cf310",
-        "title": "Marketing & Business Development Intern \u2013 BoostraAI - SI",
-        "company": "Kapstag Workforce Solutions Private Limited",
-        "category": "Robotics",
-        "experience_years": 0,
-        "skills": [
-            "Intern"
-        ],
-        "description": "",
-        "location": "Hyderabad, Bengaluru, Chennai",
-        "type": "Full-time",
-        "apply_url": "https://www.foundit.in/job/marketing-business-development-intern-boostraai-si-kapstag-workforce-solutions-private-limited-hyderabad-secunderabad-telangana-57061535",
-        "source": "foundit",
-        "starred": true
-    },
-    {
-        "id": "scraped-apna-423f418f310f",
-        "title": "Software Engineering Intern",
-        "company": "Google India Pvt Ltd",
+        "id": "seed-3",
+        "title": "SDE Intern",
+        "company": "AppForge Technologies",
         "category": "Software Engineering",
         "experience_years": 0,
         "skills": [
-            "Freshers only"
+            "React Native",
+            "Flutter",
+            "Node.js",
+            "RESTful APIs",
+            "Mobile App Architecture",
+            "Backend Integration"
         ],
-        "description": "Full Time \u2022 External Apply",
-        "location": "Hyderabad",
-        "type": "Work from Office",
-        "apply_url": "https://apna.co/job/hyderabad/software-engineering-intern-summer-2026-1975998235",
-        "source": "apna",
-        "starred": true
+        "description": "Join AppForge as an SDE Intern. You will contribute to our core mobile app architecture, implement seamless backend integration, write reusable React Native components, and design RESTful APIs.",
+        "location": "New York, NY (Hybrid)",
+        "type": "Internship"
+    },
+    {
+        "id": "seed-4",
+        "title": "Senior React Developer",
+        "company": "WebCorp Solutions",
+        "category": "Frontend Development",
+        "experience_years": 5,
+        "skills": [
+            "React",
+            "Redux",
+            "Webpack",
+            "TypeScript",
+            "TailwindCSS",
+            "HTML5",
+            "CSS3"
+        ],
+        "description": "We are seeking a Senior React Developer with 5+ years of production experience. You must be an expert in state management using Redux, bundle optimization with Webpack, and modern frontend design principles.",
+        "location": "Remote (US)",
+        "type": "Full-time"
+    },
+    {
+        "id": "seed-5",
+        "title": "IT Helpdesk Technician",
+        "company": "SupportCorp",
+        "category": "IT & Support",
+        "experience_years": 1,
+        "skills": [
+            "Windows Server",
+            "Active Directory",
+            "Troubleshooting",
+            "Network Support",
+            "Customer Service"
+        ],
+        "description": "Provide IT and support desk assistance to remote employees. Maintain Active Directory accounts, perform hardware troubleshooting, and configure local network routers.",
+        "location": "Austin, TX (On-site)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-6",
+        "title": "Data Science Engineer",
+        "company": "DataPulse",
+        "category": "Data Science",
+        "experience_years": 3,
+        "skills": [
+            "Python",
+            "Seaborn",
+            "Tableau"
+        ],
+        "description": "We are looking for a skilled Data Science Engineer to join the team at DataPulse. In this role, you will apply technologies such as Python, Seaborn and Tableau to solve interesting problems. Candidates should have 3 years of relevant experience.",
+        "location": "New York, NY (Hybrid)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-7",
+        "title": "Cloud & DevOps Intern Intern",
+        "company": "SysAdmin Pro",
+        "category": "Cloud & DevOps",
+        "experience_years": 0,
+        "skills": [
+            "Prometheus",
+            "Linux",
+            "Docker",
+            "CI/CD"
+        ],
+        "description": "We are looking for a skilled Cloud & DevOps Intern Intern to join the team at SysAdmin Pro. In this role, you will apply technologies such as Prometheus, Linux, Docker and CI/CD to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "Chicago, IL (Hybrid)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-8",
+        "title": "Data Science Engineer",
+        "company": "SoftGrid",
+        "category": "Data Science",
+        "experience_years": 6,
+        "skills": [
+            "Pandas",
+            "SQL",
+            "Seaborn"
+        ],
+        "description": "We are looking for a skilled Data Science Engineer to join the team at SoftGrid. In this role, you will apply technologies such as Pandas, SQL and Seaborn to solve interesting problems. Candidates should have 6 years of relevant experience.",
+        "location": "Denver, CO (Remote)",
+        "type": "Contract"
+    },
+    {
+        "id": "job-9",
+        "title": "Full Stack Development Intern Intern",
+        "company": "AeroVelo",
+        "category": "Full Stack Development",
+        "experience_years": 0,
+        "skills": [
+            "Node.js",
+            "MongoDB",
+            "TypeScript",
+            "Docker",
+            "GraphQL",
+            "Redis"
+        ],
+        "description": "We are looking for a skilled Full Stack Development Intern Intern to join the team at AeroVelo. In this role, you will apply technologies such as Node.js, MongoDB, TypeScript, Docker, GraphQL and Redis to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "San Francisco, CA (Hybrid)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-10",
+        "title": "Full Stack Development Engineer",
+        "company": "StackForge",
+        "category": "Full Stack Development",
+        "experience_years": 6,
+        "skills": [
+            "React",
+            "Docker",
+            "TypeScript",
+            "MongoDB"
+        ],
+        "description": "We are looking for a skilled Full Stack Development Engineer to join the team at StackForge. In this role, you will apply technologies such as React, Docker, TypeScript and MongoDB to solve interesting problems. Candidates should have 6 years of relevant experience.",
+        "location": "San Francisco, CA (Hybrid)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-11",
+        "title": "Perception Engineer",
+        "company": "QuantumCode",
+        "category": "Robotics",
+        "experience_years": 4,
+        "skills": [
+            "Gazebo",
+            "Kinematics",
+            "Control Systems",
+            "Computer Vision"
+        ],
+        "description": "We are looking for a skilled Perception Engineer to join the team at QuantumCode. In this role, you will apply technologies such as Gazebo, Kinematics, Control Systems and Computer Vision to solve interesting problems. Candidates should have 4 years of relevant experience.",
+        "location": "Remote (US)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-12",
+        "title": "Frontend Engineer",
+        "company": "SysAdmin Pro",
+        "category": "Frontend Development",
+        "experience_years": 2,
+        "skills": [
+            "JavaScript",
+            "Webpack",
+            "Vue",
+            "React",
+            "HTML",
+            "CSS"
+        ],
+        "description": "We are looking for a skilled Frontend Engineer to join the team at SysAdmin Pro. In this role, you will apply technologies such as JavaScript, Webpack, Vue, React, HTML and CSS to solve interesting problems. Candidates should have 2 years of relevant experience.",
+        "location": "Seattle, WA (Hybrid)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-13",
+        "title": "Robotics Software Engineer",
+        "company": "CloudShield",
+        "category": "Robotics",
+        "experience_years": 6,
+        "skills": [
+            "ROS2",
+            "ROS",
+            "Gazebo",
+            "Kinematics",
+            "Python"
+        ],
+        "description": "We are looking for a skilled Robotics Software Engineer to join the team at CloudShield. In this role, you will apply technologies such as ROS2, ROS, Gazebo, Kinematics and Python to solve interesting problems. Candidates should have 6 years of relevant experience.",
+        "location": "Chicago, IL (Hybrid)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-14",
+        "title": "IT & Support Engineer",
+        "company": "DataPulse",
+        "category": "IT & Support",
+        "experience_years": 1,
+        "skills": [
+            "Windows Server",
+            "Troubleshooting",
+            "Hardware Management",
+            "Jira",
+            "Linux",
+            "Active Directory"
+        ],
+        "description": "We are looking for a skilled IT & Support Engineer to join the team at DataPulse. In this role, you will apply technologies such as Windows Server, Troubleshooting, Hardware Management, Jira, Linux and Active Directory to solve interesting problems. Candidates should have 1 years of relevant experience.",
+        "location": "Seattle, WA (Hybrid)",
+        "type": "Contract"
+    },
+    {
+        "id": "job-15",
+        "title": "Perception Engineer",
+        "company": "SoftGrid",
+        "category": "Robotics",
+        "experience_years": 1,
+        "skills": [
+            "Gazebo",
+            "ROS2",
+            "Control Systems",
+            "Computer Vision"
+        ],
+        "description": "We are looking for a skilled Perception Engineer to join the team at SoftGrid. In this role, you will apply technologies such as Gazebo, ROS2, Control Systems and Computer Vision to solve interesting problems. Candidates should have 1 years of relevant experience.",
+        "location": "San Francisco, CA (Hybrid)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-16",
+        "title": "Java Developer",
+        "company": "LogiCorp",
+        "category": "Software Engineering",
+        "experience_years": 3,
+        "skills": [
+            "Git",
+            "Python",
+            "Data Structures"
+        ],
+        "description": "We are looking for a skilled Java Developer to join the team at LogiCorp. In this role, you will apply technologies such as Git, Python and Data Structures to solve interesting problems. Candidates should have 3 years of relevant experience.",
+        "location": "San Francisco, CA (Hybrid)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-17",
+        "title": "NLP Engineer",
+        "company": "QuantumCode",
+        "category": "Machine Learning",
+        "experience_years": 2,
+        "skills": [
+            "PyTorch",
+            "Transformers",
+            "Data Analysis",
+            "Keras",
+            "Python"
+        ],
+        "description": "We are looking for a skilled NLP Engineer to join the team at QuantumCode. In this role, you will apply technologies such as PyTorch, Transformers, Data Analysis, Keras and Python to solve interesting problems. Candidates should have 2 years of relevant experience.",
+        "location": "Denver, CO (Remote)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-18",
+        "title": "Data Science Intern Intern",
+        "company": "NexWeb",
+        "category": "Data Science",
+        "experience_years": 0,
+        "skills": [
+            "Seaborn",
+            "PowerBI",
+            "Matplotlib",
+            "Machine Learning"
+        ],
+        "description": "We are looking for a skilled Data Science Intern Intern to join the team at NexWeb. In this role, you will apply technologies such as Seaborn, PowerBI, Matplotlib and Machine Learning to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "New York, NY (Hybrid)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-19",
+        "title": "Software Engineer",
+        "company": "LogiCorp",
+        "category": "Software Engineering",
+        "experience_years": 1,
+        "skills": [
+            "Git",
+            "Python",
+            "MongoDB",
+            "RESTful APIs"
+        ],
+        "description": "We are looking for a skilled Software Engineer to join the team at LogiCorp. In this role, you will apply technologies such as Git, Python, MongoDB and RESTful APIs to solve interesting problems. Candidates should have 1 years of relevant experience.",
+        "location": "San Francisco, CA (Hybrid)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-20",
+        "title": "UI Developer",
+        "company": "SoftGrid",
+        "category": "Frontend Development",
+        "experience_years": 1,
+        "skills": [
+            "Vue",
+            "Redux",
+            "CSS",
+            "Webpack"
+        ],
+        "description": "We are looking for a skilled UI Developer to join the team at SoftGrid. In this role, you will apply technologies such as Vue, Redux, CSS and Webpack to solve interesting problems. Candidates should have 1 years of relevant experience.",
+        "location": "Seattle, WA (Hybrid)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-21",
+        "title": "ML Engineer",
+        "company": "NetScale",
+        "category": "Machine Learning",
+        "experience_years": 1,
+        "skills": [
+            "LLMs",
+            "Scikit-Learn",
+            "Explainable AI",
+            "Keras",
+            "Python"
+        ],
+        "description": "We are looking for a skilled ML Engineer to join the team at NetScale. In this role, you will apply technologies such as LLMs, Scikit-Learn, Explainable AI, Keras and Python to solve interesting problems. Candidates should have 1 years of relevant experience.",
+        "location": "Denver, CO (Remote)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-22",
+        "title": "Data Science Intern Intern",
+        "company": "LogiCorp",
+        "category": "Data Science",
+        "experience_years": 0,
+        "skills": [
+            "Statistics",
+            "Pandas",
+            "PowerBI",
+            "Tableau"
+        ],
+        "description": "We are looking for a skilled Data Science Intern Intern to join the team at LogiCorp. In this role, you will apply technologies such as Statistics, Pandas, PowerBI and Tableau to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "Boston, MA (On-site)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-23",
+        "title": "Software Engineer Intern",
+        "company": "InnovaTech",
+        "category": "Software Engineering",
+        "experience_years": 0,
+        "skills": [
+            "C#",
+            "Git",
+            "Java",
+            "Go",
+            "Docker"
+        ],
+        "description": "We are looking for a skilled Software Engineer Intern to join the team at InnovaTech. In this role, you will apply technologies such as C#, Git, Java, Go and Docker to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "New York, NY (Hybrid)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-24",
+        "title": "Machine Learning Researcher",
+        "company": "SoftGrid",
+        "category": "Machine Learning",
+        "experience_years": 5,
+        "skills": [
+            "PyTorch",
+            "LLMs",
+            "Scikit-Learn"
+        ],
+        "description": "We are looking for a skilled Machine Learning Researcher to join the team at SoftGrid. In this role, you will apply technologies such as PyTorch, LLMs and Scikit-Learn to solve interesting problems. Candidates should have 5 years of relevant experience.",
+        "location": "Boston, MA (On-site)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-25",
+        "title": "IT & Support Engineer",
+        "company": "InnovaTech",
+        "category": "IT & Support",
+        "experience_years": 4,
+        "skills": [
+            "Network Support",
+            "Linux",
+            "Active Directory"
+        ],
+        "description": "We are looking for a skilled IT & Support Engineer to join the team at InnovaTech. In this role, you will apply technologies such as Network Support, Linux and Active Directory to solve interesting problems. Candidates should have 4 years of relevant experience.",
+        "location": "Boston, MA (On-site)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-26",
+        "title": "Data Science Engineer",
+        "company": "AeroVelo",
+        "category": "Data Science",
+        "experience_years": 3,
+        "skills": [
+            "Statistics",
+            "Python",
+            "Matplotlib",
+            "Machine Learning"
+        ],
+        "description": "We are looking for a skilled Data Science Engineer to join the team at AeroVelo. In this role, you will apply technologies such as Statistics, Python, Matplotlib and Machine Learning to solve interesting problems. Candidates should have 3 years of relevant experience.",
+        "location": "Boston, MA (On-site)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-27",
+        "title": "Cloud & DevOps Engineer",
+        "company": "LogiCorp",
+        "category": "Cloud & DevOps",
+        "experience_years": 1,
+        "skills": [
+            "Bash",
+            "Grafana",
+            "AWS",
+            "Kubernetes",
+            "Linux",
+            "Docker"
+        ],
+        "description": "We are looking for a skilled Cloud & DevOps Engineer to join the team at LogiCorp. In this role, you will apply technologies such as Bash, Grafana, AWS, Kubernetes, Linux and Docker to solve interesting problems. Candidates should have 1 years of relevant experience.",
+        "location": "New York, NY (Hybrid)",
+        "type": "Contract"
+    },
+    {
+        "id": "job-28",
+        "title": "IT & Support Engineer",
+        "company": "VectorLabs",
+        "category": "IT & Support",
+        "experience_years": 2,
+        "skills": [
+            "Windows Server",
+            "Troubleshooting",
+            "Hardware Management",
+            "Jira",
+            "Linux",
+            "Active Directory"
+        ],
+        "description": "We are looking for a skilled IT & Support Engineer to join the team at VectorLabs. In this role, you will apply technologies such as Windows Server, Troubleshooting, Hardware Management, Jira, Linux and Active Directory to solve interesting problems. Candidates should have 2 years of relevant experience.",
+        "location": "San Francisco, CA (Hybrid)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-29",
+        "title": "Software Engineer",
+        "company": "DataPulse",
+        "category": "Software Engineering",
+        "experience_years": 3,
+        "skills": [
+            "Python",
+            "MongoDB",
+            "Docker"
+        ],
+        "description": "We are looking for a skilled Software Engineer to join the team at DataPulse. In this role, you will apply technologies such as Python, MongoDB and Docker to solve interesting problems. Candidates should have 3 years of relevant experience.",
+        "location": "San Francisco, CA (Hybrid)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-30",
+        "title": "SLAM Specialist Intern",
+        "company": "DeepMinded",
+        "category": "Robotics",
+        "experience_years": 0,
+        "skills": [
+            "Path Planning",
+            "C++",
+            "Gazebo",
+            "Kinematics",
+            "Computer Vision"
+        ],
+        "description": "We are looking for a skilled SLAM Specialist Intern to join the team at DeepMinded. In this role, you will apply technologies such as Path Planning, C++, Gazebo, Kinematics and Computer Vision to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "Seattle, WA (Hybrid)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-31",
+        "title": "Data Science Engineer",
+        "company": "DeepMinded",
+        "category": "Data Science",
+        "experience_years": 6,
+        "skills": [
+            "SQL",
+            "Seaborn",
+            "R",
+            "Statistics",
+            "Pandas"
+        ],
+        "description": "We are looking for a skilled Data Science Engineer to join the team at DeepMinded. In this role, you will apply technologies such as SQL, Seaborn, R, Statistics and Pandas to solve interesting problems. Candidates should have 6 years of relevant experience.",
+        "location": "New York, NY (Hybrid)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-32",
+        "title": "Machine Learning Researcher",
+        "company": "SysAdmin Pro",
+        "category": "Machine Learning",
+        "experience_years": 1,
+        "skills": [
+            "LLMs",
+            "Scikit-Learn",
+            "Explainable AI",
+            "Python",
+            "TensorFlow"
+        ],
+        "description": "We are looking for a skilled Machine Learning Researcher to join the team at SysAdmin Pro. In this role, you will apply technologies such as LLMs, Scikit-Learn, Explainable AI, Python and TensorFlow to solve interesting problems. Candidates should have 1 years of relevant experience.",
+        "location": "Austin, TX (On-site)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-33",
+        "title": "Full Stack Development Engineer",
+        "company": "CloudShield",
+        "category": "Full Stack Development",
+        "experience_years": 4,
+        "skills": [
+            "Node.js",
+            "TypeScript",
+            "Express",
+            "GraphQL"
+        ],
+        "description": "We are looking for a skilled Full Stack Development Engineer to join the team at CloudShield. In this role, you will apply technologies such as Node.js, TypeScript, Express and GraphQL to solve interesting problems. Candidates should have 4 years of relevant experience.",
+        "location": "New York, NY (Hybrid)",
+        "type": "Contract"
+    },
+    {
+        "id": "job-34",
+        "title": "Backend Developer",
+        "company": "DeepMinded",
+        "category": "Software Engineering",
+        "experience_years": 1,
+        "skills": [
+            "Git",
+            "PostgreSQL",
+            "Go"
+        ],
+        "description": "We are looking for a skilled Backend Developer to join the team at DeepMinded. In this role, you will apply technologies such as Git, PostgreSQL and Go to solve interesting problems. Candidates should have 1 years of relevant experience.",
+        "location": "Austin, TX (On-site)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-35",
+        "title": "Cloud & DevOps Engineer",
+        "company": "SoftGrid",
+        "category": "Cloud & DevOps",
+        "experience_years": 6,
+        "skills": [
+            "Prometheus",
+            "Bash",
+            "Grafana",
+            "AWS",
+            "Kubernetes",
+            "Docker"
+        ],
+        "description": "We are looking for a skilled Cloud & DevOps Engineer to join the team at SoftGrid. In this role, you will apply technologies such as Prometheus, Bash, Grafana, AWS, Kubernetes and Docker to solve interesting problems. Candidates should have 6 years of relevant experience.",
+        "location": "New York, NY (Hybrid)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-36",
+        "title": "UI Developer",
+        "company": "StackForge",
+        "category": "Frontend Development",
+        "experience_years": 1,
+        "skills": [
+            "Webpack",
+            "Vue",
+            "React",
+            "Redux",
+            "CSS"
+        ],
+        "description": "We are looking for a skilled UI Developer to join the team at StackForge. In this role, you will apply technologies such as Webpack, Vue, React, Redux and CSS to solve interesting problems. Candidates should have 1 years of relevant experience.",
+        "location": "Seattle, WA (Hybrid)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-37",
+        "title": "Robotics Software Engineer",
+        "company": "SysAdmin Pro",
+        "category": "Robotics",
+        "experience_years": 6,
+        "skills": [
+            "Gazebo",
+            "C++",
+            "Kinematics",
+            "Python",
+            "Computer Vision"
+        ],
+        "description": "We are looking for a skilled Robotics Software Engineer to join the team at SysAdmin Pro. In this role, you will apply technologies such as Gazebo, C++, Kinematics, Python and Computer Vision to solve interesting problems. Candidates should have 6 years of relevant experience.",
+        "location": "Denver, CO (Remote)",
+        "type": "Contract"
+    },
+    {
+        "id": "job-38",
+        "title": "Full Stack Development Engineer",
+        "company": "CloudShield",
+        "category": "Full Stack Development",
+        "experience_years": 6,
+        "skills": [
+            "React",
+            "TypeScript",
+            "PostgreSQL"
+        ],
+        "description": "We are looking for a skilled Full Stack Development Engineer to join the team at CloudShield. In this role, you will apply technologies such as React, TypeScript and PostgreSQL to solve interesting problems. Candidates should have 6 years of relevant experience.",
+        "location": "San Francisco, CA (Hybrid)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-39",
+        "title": "Full Stack Development Intern Intern",
+        "company": "DeepMinded",
+        "category": "Full Stack Development",
+        "experience_years": 0,
+        "skills": [
+            "Node.js",
+            "Docker",
+            "Redis"
+        ],
+        "description": "We are looking for a skilled Full Stack Development Intern Intern to join the team at DeepMinded. In this role, you will apply technologies such as Node.js, Docker and Redis to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "Chicago, IL (Hybrid)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-40",
+        "title": "Computer Vision Specialist Intern",
+        "company": "SysAdmin Pro",
+        "category": "Machine Learning",
+        "experience_years": 0,
+        "skills": [
+            "PyTorch",
+            "Explainable AI",
+            "LLMs",
+            "NLP"
+        ],
+        "description": "We are looking for a skilled Computer Vision Specialist Intern to join the team at SysAdmin Pro. In this role, you will apply technologies such as PyTorch, Explainable AI, LLMs and NLP to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "Austin, TX (On-site)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-41",
+        "title": "Control Systems Engineer Intern",
+        "company": "CyberGuard",
+        "category": "Robotics",
+        "experience_years": 0,
+        "skills": [
+            "ROS2",
+            "C++",
+            "Kinematics",
+            "Python",
+            "Computer Vision"
+        ],
+        "description": "We are looking for a skilled Control Systems Engineer Intern to join the team at CyberGuard. In this role, you will apply technologies such as ROS2, C++, Kinematics, Python and Computer Vision to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "New York, NY (Hybrid)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-42",
+        "title": "Full Stack Development Engineer",
+        "company": "NexWeb",
+        "category": "Full Stack Development",
+        "experience_years": 3,
+        "skills": [
+            "MongoDB",
+            "TypeScript",
+            "Express",
+            "Docker",
+            "Redis"
+        ],
+        "description": "We are looking for a skilled Full Stack Development Engineer to join the team at NexWeb. In this role, you will apply technologies such as MongoDB, TypeScript, Express, Docker and Redis to solve interesting problems. Candidates should have 3 years of relevant experience.",
+        "location": "Seattle, WA (Hybrid)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-43",
+        "title": "NLP Engineer",
+        "company": "SysAdmin Pro",
+        "category": "Machine Learning",
+        "experience_years": 4,
+        "skills": [
+            "LLMs",
+            "Scikit-Learn",
+            "Explainable AI",
+            "PyTorch",
+            "Data Analysis",
+            "Python"
+        ],
+        "description": "We are looking for a skilled NLP Engineer to join the team at SysAdmin Pro. In this role, you will apply technologies such as LLMs, Scikit-Learn, Explainable AI, PyTorch, Data Analysis and Python to solve interesting problems. Candidates should have 4 years of relevant experience.",
+        "location": "Chicago, IL (Hybrid)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-44",
+        "title": "Robotics Software Engineer",
+        "company": "DeepMinded",
+        "category": "Robotics",
+        "experience_years": 3,
+        "skills": [
+            "ROS2",
+            "Kinematics",
+            "Control Systems",
+            "SLAM"
+        ],
+        "description": "We are looking for a skilled Robotics Software Engineer to join the team at DeepMinded. In this role, you will apply technologies such as ROS2, Kinematics, Control Systems and SLAM to solve interesting problems. Candidates should have 3 years of relevant experience.",
+        "location": "Chicago, IL (Hybrid)",
+        "type": "Contract"
+    },
+    {
+        "id": "job-45",
+        "title": "Full Stack Development Engineer",
+        "company": "DataPulse",
+        "category": "Full Stack Development",
+        "experience_years": 2,
+        "skills": [
+            "Next.js",
+            "MongoDB",
+            "TypeScript",
+            "Docker",
+            "GraphQL",
+            "Redis"
+        ],
+        "description": "We are looking for a skilled Full Stack Development Engineer to join the team at DataPulse. In this role, you will apply technologies such as Next.js, MongoDB, TypeScript, Docker, GraphQL and Redis to solve interesting problems. Candidates should have 2 years of relevant experience.",
+        "location": "Remote (US)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-46",
+        "title": "SDE Intern",
+        "company": "SoftGrid",
+        "category": "Software Engineering",
+        "experience_years": 0,
+        "skills": [
+            "Python",
+            "Java",
+            "Data Structures"
+        ],
+        "description": "We are looking for a skilled SDE Intern to join the team at SoftGrid. In this role, you will apply technologies such as Python, Java and Data Structures to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "Seattle, WA (Hybrid)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-47",
+        "title": "Control Systems Engineer",
+        "company": "QuantumCode",
+        "category": "Robotics",
+        "experience_years": 6,
+        "skills": [
+            "Kinematics",
+            "Gazebo",
+            "ROS2",
+            "SLAM"
+        ],
+        "description": "We are looking for a skilled Control Systems Engineer to join the team at QuantumCode. In this role, you will apply technologies such as Kinematics, Gazebo, ROS2 and SLAM to solve interesting problems. Candidates should have 6 years of relevant experience.",
+        "location": "Austin, TX (On-site)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-48",
+        "title": "Backend Developer",
+        "company": "SysAdmin Pro",
+        "category": "Software Engineering",
+        "experience_years": 4,
+        "skills": [
+            "RESTful APIs",
+            "PostgreSQL",
+            "Data Structures",
+            "Go",
+            "Python"
+        ],
+        "description": "We are looking for a skilled Backend Developer to join the team at SysAdmin Pro. In this role, you will apply technologies such as RESTful APIs, PostgreSQL, Data Structures, Go and Python to solve interesting problems. Candidates should have 4 years of relevant experience.",
+        "location": "San Francisco, CA (Hybrid)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-49",
+        "title": "Data Science Intern Intern",
+        "company": "SysAdmin Pro",
+        "category": "Data Science",
+        "experience_years": 0,
+        "skills": [
+            "Pandas",
+            "SQL",
+            "Machine Learning"
+        ],
+        "description": "We are looking for a skilled Data Science Intern Intern to join the team at SysAdmin Pro. In this role, you will apply technologies such as Pandas, SQL and Machine Learning to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "Austin, TX (On-site)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-50",
+        "title": "Data Science Engineer",
+        "company": "NexWeb",
+        "category": "Data Science",
+        "experience_years": 6,
+        "skills": [
+            "R",
+            "Pandas",
+            "Tableau"
+        ],
+        "description": "We are looking for a skilled Data Science Engineer to join the team at NexWeb. In this role, you will apply technologies such as R, Pandas and Tableau to solve interesting problems. Candidates should have 6 years of relevant experience.",
+        "location": "Chicago, IL (Hybrid)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-51",
+        "title": "UI Developer",
+        "company": "InnovaTech",
+        "category": "Frontend Development",
+        "experience_years": 5,
+        "skills": [
+            "TailwindCSS",
+            "TypeScript",
+            "Webpack",
+            "Vue",
+            "CSS",
+            "Next.js"
+        ],
+        "description": "We are looking for a skilled UI Developer to join the team at InnovaTech. In this role, you will apply technologies such as TailwindCSS, TypeScript, Webpack, Vue, CSS and Next.js to solve interesting problems. Candidates should have 5 years of relevant experience.",
+        "location": "San Francisco, CA (Hybrid)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-52",
+        "title": "Perception Engineer",
+        "company": "CloudShield",
+        "category": "Robotics",
+        "experience_years": 4,
+        "skills": [
+            "ROS2",
+            "ROS",
+            "Computer Vision"
+        ],
+        "description": "We are looking for a skilled Perception Engineer to join the team at CloudShield. In this role, you will apply technologies such as ROS2, ROS and Computer Vision to solve interesting problems. Candidates should have 4 years of relevant experience.",
+        "location": "Boston, MA (On-site)",
+        "type": "Contract"
+    },
+    {
+        "id": "job-53",
+        "title": "Data Science Intern Intern",
+        "company": "StackForge",
+        "category": "Data Science",
+        "experience_years": 0,
+        "skills": [
+            "SQL",
+            "Seaborn",
+            "Matplotlib",
+            "Machine Learning",
+            "Tableau"
+        ],
+        "description": "We are looking for a skilled Data Science Intern Intern to join the team at StackForge. In this role, you will apply technologies such as SQL, Seaborn, Matplotlib, Machine Learning and Tableau to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "Denver, CO (Remote)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-54",
+        "title": "Data Scientist (ML)",
+        "company": "DataPulse",
+        "category": "Machine Learning",
+        "experience_years": 3,
+        "skills": [
+            "PyTorch",
+            "Python",
+            "TensorFlow",
+            "Keras"
+        ],
+        "description": "We are looking for a skilled Data Scientist (ML) to join the team at DataPulse. In this role, you will apply technologies such as PyTorch, Python, TensorFlow and Keras to solve interesting problems. Candidates should have 3 years of relevant experience.",
+        "location": "Remote (US)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-55",
+        "title": "Full Stack Development Engineer",
+        "company": "DataPulse",
+        "category": "Full Stack Development",
+        "experience_years": 1,
+        "skills": [
+            "Node.js",
+            "TypeScript",
+            "Express",
+            "React",
+            "GraphQL"
+        ],
+        "description": "We are looking for a skilled Full Stack Development Engineer to join the team at DataPulse. In this role, you will apply technologies such as Node.js, TypeScript, Express, React and GraphQL to solve interesting problems. Candidates should have 1 years of relevant experience.",
+        "location": "Denver, CO (Remote)",
+        "type": "Contract"
+    },
+    {
+        "id": "job-56",
+        "title": "Full Stack Development Engineer",
+        "company": "QuantumCode",
+        "category": "Full Stack Development",
+        "experience_years": 1,
+        "skills": [
+            "React",
+            "Node.js",
+            "GraphQL"
+        ],
+        "description": "We are looking for a skilled Full Stack Development Engineer to join the team at QuantumCode. In this role, you will apply technologies such as React, Node.js and GraphQL to solve interesting problems. Candidates should have 1 years of relevant experience.",
+        "location": "New York, NY (Hybrid)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-57",
+        "title": "Cloud & DevOps Intern Intern",
+        "company": "CloudShield",
+        "category": "Cloud & DevOps",
+        "experience_years": 0,
+        "skills": [
+            "Kubernetes",
+            "CI/CD",
+            "GitHub Actions"
+        ],
+        "description": "We are looking for a skilled Cloud & DevOps Intern Intern to join the team at CloudShield. In this role, you will apply technologies such as Kubernetes, CI/CD and GitHub Actions to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "Chicago, IL (Hybrid)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-58",
+        "title": "IT & Support Intern Intern",
+        "company": "AeroVelo",
+        "category": "IT & Support",
+        "experience_years": 0,
+        "skills": [
+            "Windows Server",
+            "Troubleshooting",
+            "Customer Service",
+            "Jira",
+            "Linux",
+            "Active Directory"
+        ],
+        "description": "We are looking for a skilled IT & Support Intern Intern to join the team at AeroVelo. In this role, you will apply technologies such as Windows Server, Troubleshooting, Customer Service, Jira, Linux and Active Directory to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "Chicago, IL (Hybrid)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-59",
+        "title": "Data Science Intern Intern",
+        "company": "SysAdmin Pro",
+        "category": "Data Science",
+        "experience_years": 0,
+        "skills": [
+            "R",
+            "Machine Learning",
+            "Matplotlib",
+            "Statistics",
+            "Python",
+            "Tableau"
+        ],
+        "description": "We are looking for a skilled Data Science Intern Intern to join the team at SysAdmin Pro. In this role, you will apply technologies such as R, Machine Learning, Matplotlib, Statistics, Python and Tableau to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "Seattle, WA (Hybrid)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-60",
+        "title": "Data Science Engineer",
+        "company": "InnovaTech",
+        "category": "Data Science",
+        "experience_years": 5,
+        "skills": [
+            "PowerBI",
+            "Python",
+            "Machine Learning",
+            "Pandas",
+            "Tableau"
+        ],
+        "description": "We are looking for a skilled Data Science Engineer to join the team at InnovaTech. In this role, you will apply technologies such as PowerBI, Python, Machine Learning, Pandas and Tableau to solve interesting problems. Candidates should have 5 years of relevant experience.",
+        "location": "San Francisco, CA (Hybrid)",
+        "type": "Contract"
+    },
+    {
+        "id": "job-61",
+        "title": "Computer Vision Specialist Intern",
+        "company": "CyberGuard",
+        "category": "Machine Learning",
+        "experience_years": 0,
+        "skills": [
+            "PyTorch",
+            "LLMs",
+            "NLP",
+            "Keras"
+        ],
+        "description": "We are looking for a skilled Computer Vision Specialist Intern to join the team at CyberGuard. In this role, you will apply technologies such as PyTorch, LLMs, NLP and Keras to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "Remote (US)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-62",
+        "title": "IT & Support Engineer",
+        "company": "NetScale",
+        "category": "IT & Support",
+        "experience_years": 3,
+        "skills": [
+            "Windows Server",
+            "Network Support",
+            "Troubleshooting",
+            "Hardware Management",
+            "Customer Service",
+            "Jira"
+        ],
+        "description": "We are looking for a skilled IT & Support Engineer to join the team at NetScale. In this role, you will apply technologies such as Windows Server, Network Support, Troubleshooting, Hardware Management, Customer Service and Jira to solve interesting problems. Candidates should have 3 years of relevant experience.",
+        "location": "Boston, MA (On-site)",
+        "type": "Contract"
+    },
+    {
+        "id": "job-63",
+        "title": "Software Engineer",
+        "company": "AeroVelo",
+        "category": "Software Engineering",
+        "experience_years": 3,
+        "skills": [
+            "MongoDB",
+            "C#",
+            "RESTful APIs",
+            "Data Structures",
+            "Go",
+            "Python"
+        ],
+        "description": "We are looking for a skilled Software Engineer to join the team at AeroVelo. In this role, you will apply technologies such as MongoDB, C#, RESTful APIs, Data Structures, Go and Python to solve interesting problems. Candidates should have 3 years of relevant experience.",
+        "location": "Denver, CO (Remote)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-64",
+        "title": "IT & Support Engineer",
+        "company": "QuantumCode",
+        "category": "IT & Support",
+        "experience_years": 6,
+        "skills": [
+            "Network Support",
+            "Troubleshooting",
+            "Linux"
+        ],
+        "description": "We are looking for a skilled IT & Support Engineer to join the team at QuantumCode. In this role, you will apply technologies such as Network Support, Troubleshooting and Linux to solve interesting problems. Candidates should have 6 years of relevant experience.",
+        "location": "Denver, CO (Remote)",
+        "type": "Contract"
+    },
+    {
+        "id": "job-65",
+        "title": "Data Science Engineer",
+        "company": "NetScale",
+        "category": "Data Science",
+        "experience_years": 2,
+        "skills": [
+            "Machine Learning",
+            "Pandas",
+            "SQL",
+            "Statistics"
+        ],
+        "description": "We are looking for a skilled Data Science Engineer to join the team at NetScale. In this role, you will apply technologies such as Machine Learning, Pandas, SQL and Statistics to solve interesting problems. Candidates should have 2 years of relevant experience.",
+        "location": "New York, NY (Hybrid)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-66",
+        "title": "Full Stack Development Engineer",
+        "company": "NetScale",
+        "category": "Full Stack Development",
+        "experience_years": 6,
+        "skills": [
+            "PostgreSQL",
+            "Express",
+            "React",
+            "Docker",
+            "GraphQL"
+        ],
+        "description": "We are looking for a skilled Full Stack Development Engineer to join the team at NetScale. In this role, you will apply technologies such as PostgreSQL, Express, React, Docker and GraphQL to solve interesting problems. Candidates should have 6 years of relevant experience.",
+        "location": "Austin, TX (On-site)",
+        "type": "Contract"
+    },
+    {
+        "id": "job-67",
+        "title": "Data Science Engineer",
+        "company": "NetScale",
+        "category": "Data Science",
+        "experience_years": 3,
+        "skills": [
+            "PowerBI",
+            "Seaborn",
+            "Statistics"
+        ],
+        "description": "We are looking for a skilled Data Science Engineer to join the team at NetScale. In this role, you will apply technologies such as PowerBI, Seaborn and Statistics to solve interesting problems. Candidates should have 3 years of relevant experience.",
+        "location": "San Francisco, CA (Hybrid)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-68",
+        "title": "Next.js Engineer",
+        "company": "NetScale",
+        "category": "Frontend Development",
+        "experience_years": 5,
+        "skills": [
+            "TailwindCSS",
+            "Vue",
+            "React",
+            "HTML",
+            "Redux",
+            "CSS"
+        ],
+        "description": "We are looking for a skilled Next.js Engineer to join the team at NetScale. In this role, you will apply technologies such as TailwindCSS, Vue, React, HTML, Redux and CSS to solve interesting problems. Candidates should have 5 years of relevant experience.",
+        "location": "Remote (US)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-69",
+        "title": "SDE",
+        "company": "QuantumCode",
+        "category": "Software Engineering",
+        "experience_years": 2,
+        "skills": [
+            "Python",
+            "Docker",
+            "RESTful APIs"
+        ],
+        "description": "We are looking for a skilled SDE to join the team at QuantumCode. In this role, you will apply technologies such as Python, Docker and RESTful APIs to solve interesting problems. Candidates should have 2 years of relevant experience.",
+        "location": "Seattle, WA (Hybrid)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-70",
+        "title": "Cloud & DevOps Intern Intern",
+        "company": "SysAdmin Pro",
+        "category": "Cloud & DevOps",
+        "experience_years": 0,
+        "skills": [
+            "Terraform",
+            "Kubernetes",
+            "CI/CD",
+            "Prometheus"
+        ],
+        "description": "We are looking for a skilled Cloud & DevOps Intern Intern to join the team at SysAdmin Pro. In this role, you will apply technologies such as Terraform, Kubernetes, CI/CD and Prometheus to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "Boston, MA (On-site)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-71",
+        "title": "Data Science Engineer",
+        "company": "NetScale",
+        "category": "Data Science",
+        "experience_years": 3,
+        "skills": [
+            "SQL",
+            "R",
+            "Statistics",
+            "PowerBI",
+            "Machine Learning",
+            "Python"
+        ],
+        "description": "We are looking for a skilled Data Science Engineer to join the team at NetScale. In this role, you will apply technologies such as SQL, R, Statistics, PowerBI, Machine Learning and Python to solve interesting problems. Candidates should have 3 years of relevant experience.",
+        "location": "San Francisco, CA (Hybrid)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-72",
+        "title": "Perception Engineer Intern",
+        "company": "VectorLabs",
+        "category": "Robotics",
+        "experience_years": 0,
+        "skills": [
+            "ROS2",
+            "Control Systems",
+            "SLAM",
+            "ROS"
+        ],
+        "description": "We are looking for a skilled Perception Engineer Intern to join the team at VectorLabs. In this role, you will apply technologies such as ROS2, Control Systems, SLAM and ROS to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "Boston, MA (On-site)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-73",
+        "title": "ML Engineer Intern",
+        "company": "LogiCorp",
+        "category": "Machine Learning",
+        "experience_years": 0,
+        "skills": [
+            "Scikit-Learn",
+            "Explainable AI",
+            "NLP",
+            "Data Analysis",
+            "Keras",
+            "TensorFlow"
+        ],
+        "description": "We are looking for a skilled ML Engineer Intern to join the team at LogiCorp. In this role, you will apply technologies such as Scikit-Learn, Explainable AI, NLP, Data Analysis, Keras and TensorFlow to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "Austin, TX (On-site)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-74",
+        "title": "Cloud & DevOps Engineer",
+        "company": "VectorLabs",
+        "category": "Cloud & DevOps",
+        "experience_years": 6,
+        "skills": [
+            "Prometheus",
+            "Bash",
+            "Grafana",
+            "AWS",
+            "Linux",
+            "Docker"
+        ],
+        "description": "We are looking for a skilled Cloud & DevOps Engineer to join the team at VectorLabs. In this role, you will apply technologies such as Prometheus, Bash, Grafana, AWS, Linux and Docker to solve interesting problems. Candidates should have 6 years of relevant experience.",
+        "location": "Austin, TX (On-site)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-75",
+        "title": "Cloud & DevOps Intern Intern",
+        "company": "DeepMinded",
+        "category": "Cloud & DevOps",
+        "experience_years": 0,
+        "skills": [
+            "Terraform",
+            "Linux",
+            "CI/CD"
+        ],
+        "description": "We are looking for a skilled Cloud & DevOps Intern Intern to join the team at DeepMinded. In this role, you will apply technologies such as Terraform, Linux and CI/CD to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "Seattle, WA (Hybrid)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-76",
+        "title": "Robotics Software Engineer Intern",
+        "company": "LogiCorp",
+        "category": "Robotics",
+        "experience_years": 0,
+        "skills": [
+            "Path Planning",
+            "ROS",
+            "C++",
+            "Control Systems",
+            "Python",
+            "SLAM"
+        ],
+        "description": "We are looking for a skilled Robotics Software Engineer Intern to join the team at LogiCorp. In this role, you will apply technologies such as Path Planning, ROS, C++, Control Systems, Python and SLAM to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "New York, NY (Hybrid)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-77",
+        "title": "NLP Engineer Intern",
+        "company": "VectorLabs",
+        "category": "Machine Learning",
+        "experience_years": 0,
+        "skills": [
+            "LLMs",
+            "PyTorch",
+            "Transformers",
+            "Data Analysis",
+            "Keras",
+            "TensorFlow"
+        ],
+        "description": "We are looking for a skilled NLP Engineer Intern to join the team at VectorLabs. In this role, you will apply technologies such as LLMs, PyTorch, Transformers, Data Analysis, Keras and TensorFlow to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "Remote (US)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-78",
+        "title": "Data Science Engineer",
+        "company": "QuantumCode",
+        "category": "Data Science",
+        "experience_years": 1,
+        "skills": [
+            "R",
+            "Matplotlib",
+            "Machine Learning",
+            "Pandas",
+            "Tableau"
+        ],
+        "description": "We are looking for a skilled Data Science Engineer to join the team at QuantumCode. In this role, you will apply technologies such as R, Matplotlib, Machine Learning, Pandas and Tableau to solve interesting problems. Candidates should have 1 years of relevant experience.",
+        "location": "Chicago, IL (Hybrid)",
+        "type": "Contract"
+    },
+    {
+        "id": "job-79",
+        "title": "Data Scientist (ML)",
+        "company": "NexWeb",
+        "category": "Machine Learning",
+        "experience_years": 2,
+        "skills": [
+            "Scikit-Learn",
+            "PyTorch",
+            "Transformers"
+        ],
+        "description": "We are looking for a skilled Data Scientist (ML) to join the team at NexWeb. In this role, you will apply technologies such as Scikit-Learn, PyTorch and Transformers to solve interesting problems. Candidates should have 2 years of relevant experience.",
+        "location": "Seattle, WA (Hybrid)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-80",
+        "title": "Full Stack Development Engineer",
+        "company": "AeroVelo",
+        "category": "Full Stack Development",
+        "experience_years": 3,
+        "skills": [
+            "MongoDB",
+            "PostgreSQL",
+            "Express",
+            "Next.js",
+            "Redis"
+        ],
+        "description": "We are looking for a skilled Full Stack Development Engineer to join the team at AeroVelo. In this role, you will apply technologies such as MongoDB, PostgreSQL, Express, Next.js and Redis to solve interesting problems. Candidates should have 3 years of relevant experience.",
+        "location": "Boston, MA (On-site)",
+        "type": "Contract"
+    },
+    {
+        "id": "job-81",
+        "title": "Computer Vision Specialist",
+        "company": "StackForge",
+        "category": "Machine Learning",
+        "experience_years": 1,
+        "skills": [
+            "Scikit-Learn",
+            "Python",
+            "NLP",
+            "Keras"
+        ],
+        "description": "We are looking for a skilled Computer Vision Specialist to join the team at StackForge. In this role, you will apply technologies such as Scikit-Learn, Python, NLP and Keras to solve interesting problems. Candidates should have 1 years of relevant experience.",
+        "location": "Denver, CO (Remote)",
+        "type": "Contract"
+    },
+    {
+        "id": "job-82",
+        "title": "Frontend Engineer",
+        "company": "CyberGuard",
+        "category": "Frontend Development",
+        "experience_years": 2,
+        "skills": [
+            "TailwindCSS",
+            "Vue",
+            "Redux"
+        ],
+        "description": "We are looking for a skilled Frontend Engineer to join the team at CyberGuard. In this role, you will apply technologies such as TailwindCSS, Vue and Redux to solve interesting problems. Candidates should have 2 years of relevant experience.",
+        "location": "Denver, CO (Remote)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-83",
+        "title": "IT & Support Engineer",
+        "company": "QuantumCode",
+        "category": "IT & Support",
+        "experience_years": 1,
+        "skills": [
+            "Troubleshooting",
+            "Active Directory",
+            "Customer Service"
+        ],
+        "description": "We are looking for a skilled IT & Support Engineer to join the team at QuantumCode. In this role, you will apply technologies such as Troubleshooting, Active Directory and Customer Service to solve interesting problems. Candidates should have 1 years of relevant experience.",
+        "location": "New York, NY (Hybrid)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-84",
+        "title": "Full Stack Development Engineer",
+        "company": "NetScale",
+        "category": "Full Stack Development",
+        "experience_years": 5,
+        "skills": [
+            "Express",
+            "GraphQL",
+            "Next.js"
+        ],
+        "description": "We are looking for a skilled Full Stack Development Engineer to join the team at NetScale. In this role, you will apply technologies such as Express, GraphQL and Next.js to solve interesting problems. Candidates should have 5 years of relevant experience.",
+        "location": "Seattle, WA (Hybrid)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-85",
+        "title": "IT & Support Engineer",
+        "company": "AeroVelo",
+        "category": "IT & Support",
+        "experience_years": 1,
+        "skills": [
+            "Network Support",
+            "Customer Service",
+            "Linux",
+            "Active Directory"
+        ],
+        "description": "We are looking for a skilled IT & Support Engineer to join the team at AeroVelo. In this role, you will apply technologies such as Network Support, Customer Service, Linux and Active Directory to solve interesting problems. Candidates should have 1 years of relevant experience.",
+        "location": "Chicago, IL (Hybrid)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-86",
+        "title": "Cloud & DevOps Intern Intern",
+        "company": "DataPulse",
+        "category": "Cloud & DevOps",
+        "experience_years": 0,
+        "skills": [
+            "Grafana",
+            "Prometheus",
+            "CI/CD",
+            "GitHub Actions"
+        ],
+        "description": "We are looking for a skilled Cloud & DevOps Intern Intern to join the team at DataPulse. In this role, you will apply technologies such as Grafana, Prometheus, CI/CD and GitHub Actions to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "Remote (US)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-87",
+        "title": "IT & Support Engineer",
+        "company": "InnovaTech",
+        "category": "IT & Support",
+        "experience_years": 3,
+        "skills": [
+            "Windows Server",
+            "Troubleshooting",
+            "Hardware Management",
+            "Customer Service",
+            "Jira",
+            "Linux"
+        ],
+        "description": "We are looking for a skilled IT & Support Engineer to join the team at InnovaTech. In this role, you will apply technologies such as Windows Server, Troubleshooting, Hardware Management, Customer Service, Jira and Linux to solve interesting problems. Candidates should have 3 years of relevant experience.",
+        "location": "Chicago, IL (Hybrid)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-88",
+        "title": "Cloud & DevOps Intern Intern",
+        "company": "VectorLabs",
+        "category": "Cloud & DevOps",
+        "experience_years": 0,
+        "skills": [
+            "Prometheus",
+            "Terraform",
+            "AWS",
+            "Kubernetes",
+            "Linux"
+        ],
+        "description": "We are looking for a skilled Cloud & DevOps Intern Intern to join the team at VectorLabs. In this role, you will apply technologies such as Prometheus, Terraform, AWS, Kubernetes and Linux to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "Remote (US)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-89",
+        "title": "Cloud & DevOps Engineer",
+        "company": "CyberGuard",
+        "category": "Cloud & DevOps",
+        "experience_years": 2,
+        "skills": [
+            "GitHub Actions",
+            "Grafana",
+            "Terraform",
+            "AWS",
+            "Linux",
+            "Docker"
+        ],
+        "description": "We are looking for a skilled Cloud & DevOps Engineer to join the team at CyberGuard. In this role, you will apply technologies such as GitHub Actions, Grafana, Terraform, AWS, Linux and Docker to solve interesting problems. Candidates should have 2 years of relevant experience.",
+        "location": "Boston, MA (On-site)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-90",
+        "title": "IT & Support Engineer",
+        "company": "NetScale",
+        "category": "IT & Support",
+        "experience_years": 4,
+        "skills": [
+            "Windows Server",
+            "Network Support",
+            "Hardware Management",
+            "Jira",
+            "Linux",
+            "Active Directory"
+        ],
+        "description": "We are looking for a skilled IT & Support Engineer to join the team at NetScale. In this role, you will apply technologies such as Windows Server, Network Support, Hardware Management, Jira, Linux and Active Directory to solve interesting problems. Candidates should have 4 years of relevant experience.",
+        "location": "Austin, TX (On-site)",
+        "type": "Contract"
+    },
+    {
+        "id": "job-91",
+        "title": "Full Stack Development Intern Intern",
+        "company": "InnovaTech",
+        "category": "Full Stack Development",
+        "experience_years": 0,
+        "skills": [
+            "MongoDB",
+            "PostgreSQL",
+            "TypeScript",
+            "Express",
+            "Docker",
+            "Redis"
+        ],
+        "description": "We are looking for a skilled Full Stack Development Intern Intern to join the team at InnovaTech. In this role, you will apply technologies such as MongoDB, PostgreSQL, TypeScript, Express, Docker and Redis to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "Austin, TX (On-site)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-92",
+        "title": "IT & Support Engineer",
+        "company": "VectorLabs",
+        "category": "IT & Support",
+        "experience_years": 5,
+        "skills": [
+            "Network Support",
+            "Troubleshooting",
+            "Hardware Management",
+            "Linux",
+            "Active Directory"
+        ],
+        "description": "We are looking for a skilled IT & Support Engineer to join the team at VectorLabs. In this role, you will apply technologies such as Network Support, Troubleshooting, Hardware Management, Linux and Active Directory to solve interesting problems. Candidates should have 5 years of relevant experience.",
+        "location": "Boston, MA (On-site)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-93",
+        "title": "Machine Learning Researcher",
+        "company": "LogiCorp",
+        "category": "Machine Learning",
+        "experience_years": 3,
+        "skills": [
+            "LLMs",
+            "Scikit-Learn",
+            "Explainable AI",
+            "NLP",
+            "Python"
+        ],
+        "description": "We are looking for a skilled Machine Learning Researcher to join the team at LogiCorp. In this role, you will apply technologies such as LLMs, Scikit-Learn, Explainable AI, NLP and Python to solve interesting problems. Candidates should have 3 years of relevant experience.",
+        "location": "Denver, CO (Remote)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-94",
+        "title": "Full Stack Development Intern Intern",
+        "company": "CloudShield",
+        "category": "Full Stack Development",
+        "experience_years": 0,
+        "skills": [
+            "MongoDB",
+            "GraphQL",
+            "Express",
+            "React",
+            "Next.js"
+        ],
+        "description": "We are looking for a skilled Full Stack Development Intern Intern to join the team at CloudShield. In this role, you will apply technologies such as MongoDB, GraphQL, Express, React and Next.js to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "Chicago, IL (Hybrid)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-95",
+        "title": "Java Developer Intern",
+        "company": "SysAdmin Pro",
+        "category": "Software Engineering",
+        "experience_years": 0,
+        "skills": [
+            "Docker",
+            "MongoDB",
+            "Python",
+            "C#"
+        ],
+        "description": "We are looking for a skilled Java Developer Intern to join the team at SysAdmin Pro. In this role, you will apply technologies such as Docker, MongoDB, Python and C# to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "Denver, CO (Remote)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-96",
+        "title": "Data Science Intern Intern",
+        "company": "DeepMinded",
+        "category": "Data Science",
+        "experience_years": 0,
+        "skills": [
+            "Seaborn",
+            "Pandas",
+            "Matplotlib",
+            "Machine Learning",
+            "Python",
+            "Tableau"
+        ],
+        "description": "We are looking for a skilled Data Science Intern Intern to join the team at DeepMinded. In this role, you will apply technologies such as Seaborn, Pandas, Matplotlib, Machine Learning, Python and Tableau to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "Seattle, WA (Hybrid)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-97",
+        "title": "Full Stack Development Engineer",
+        "company": "DeepMinded",
+        "category": "Full Stack Development",
+        "experience_years": 5,
+        "skills": [
+            "PostgreSQL",
+            "Express",
+            "Docker",
+            "Next.js"
+        ],
+        "description": "We are looking for a skilled Full Stack Development Engineer to join the team at DeepMinded. In this role, you will apply technologies such as PostgreSQL, Express, Docker and Next.js to solve interesting problems. Candidates should have 5 years of relevant experience.",
+        "location": "Seattle, WA (Hybrid)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-98",
+        "title": "Data Science Engineer",
+        "company": "SysAdmin Pro",
+        "category": "Data Science",
+        "experience_years": 5,
+        "skills": [
+            "Pandas",
+            "PowerBI",
+            "SQL"
+        ],
+        "description": "We are looking for a skilled Data Science Engineer to join the team at SysAdmin Pro. In this role, you will apply technologies such as Pandas, PowerBI and SQL to solve interesting problems. Candidates should have 5 years of relevant experience.",
+        "location": "Remote (US)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-99",
+        "title": "Java Developer",
+        "company": "CloudShield",
+        "category": "Software Engineering",
+        "experience_years": 5,
+        "skills": [
+            "PostgreSQL",
+            "MongoDB",
+            "Data Structures",
+            "C#"
+        ],
+        "description": "We are looking for a skilled Java Developer to join the team at CloudShield. In this role, you will apply technologies such as PostgreSQL, MongoDB, Data Structures and C# to solve interesting problems. Candidates should have 5 years of relevant experience.",
+        "location": "New York, NY (Hybrid)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-100",
+        "title": "Frontend Engineer",
+        "company": "DataPulse",
+        "category": "Frontend Development",
+        "experience_years": 4,
+        "skills": [
+            "TailwindCSS",
+            "TypeScript",
+            "HTML",
+            "Webpack"
+        ],
+        "description": "We are looking for a skilled Frontend Engineer to join the team at DataPulse. In this role, you will apply technologies such as TailwindCSS, TypeScript, HTML and Webpack to solve interesting problems. Candidates should have 4 years of relevant experience.",
+        "location": "New York, NY (Hybrid)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-101",
+        "title": "IT & Support Engineer",
+        "company": "VectorLabs",
+        "category": "IT & Support",
+        "experience_years": 1,
+        "skills": [
+            "Hardware Management",
+            "Customer Service",
+            "Active Directory"
+        ],
+        "description": "We are looking for a skilled IT & Support Engineer to join the team at VectorLabs. In this role, you will apply technologies such as Hardware Management, Customer Service and Active Directory to solve interesting problems. Candidates should have 1 years of relevant experience.",
+        "location": "Austin, TX (On-site)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-102",
+        "title": "Systems Programmer",
+        "company": "VectorLabs",
+        "category": "Software Engineering",
+        "experience_years": 4,
+        "skills": [
+            "PostgreSQL",
+            "Docker",
+            "Java",
+            "C#"
+        ],
+        "description": "We are looking for a skilled Systems Programmer to join the team at VectorLabs. In this role, you will apply technologies such as PostgreSQL, Docker, Java and C# to solve interesting problems. Candidates should have 4 years of relevant experience.",
+        "location": "Seattle, WA (Hybrid)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-103",
+        "title": "Perception Engineer",
+        "company": "SysAdmin Pro",
+        "category": "Robotics",
+        "experience_years": 4,
+        "skills": [
+            "Gazebo",
+            "C++",
+            "Kinematics",
+            "Control Systems",
+            "Computer Vision"
+        ],
+        "description": "We are looking for a skilled Perception Engineer to join the team at SysAdmin Pro. In this role, you will apply technologies such as Gazebo, C++, Kinematics, Control Systems and Computer Vision to solve interesting problems. Candidates should have 4 years of relevant experience.",
+        "location": "Remote (US)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-104",
+        "title": "Data Science Intern Intern",
+        "company": "InnovaTech",
+        "category": "Data Science",
+        "experience_years": 0,
+        "skills": [
+            "Seaborn",
+            "Matplotlib",
+            "PowerBI",
+            "Machine Learning",
+            "Tableau"
+        ],
+        "description": "We are looking for a skilled Data Science Intern Intern to join the team at InnovaTech. In this role, you will apply technologies such as Seaborn, Matplotlib, PowerBI, Machine Learning and Tableau to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "Seattle, WA (Hybrid)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-105",
+        "title": "Cloud & DevOps Engineer",
+        "company": "AeroVelo",
+        "category": "Cloud & DevOps",
+        "experience_years": 5,
+        "skills": [
+            "Grafana",
+            "Kubernetes",
+            "CI/CD",
+            "Bash"
+        ],
+        "description": "We are looking for a skilled Cloud & DevOps Engineer to join the team at AeroVelo. In this role, you will apply technologies such as Grafana, Kubernetes, CI/CD and Bash to solve interesting problems. Candidates should have 5 years of relevant experience.",
+        "location": "Austin, TX (On-site)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-106",
+        "title": "Java Developer Intern",
+        "company": "DeepMinded",
+        "category": "Software Engineering",
+        "experience_years": 0,
+        "skills": [
+            "MongoDB",
+            "C#",
+            "Git",
+            "Java",
+            "Docker"
+        ],
+        "description": "We are looking for a skilled Java Developer Intern to join the team at DeepMinded. In this role, you will apply technologies such as MongoDB, C#, Git, Java and Docker to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "San Francisco, CA (Hybrid)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-107",
+        "title": "Cloud & DevOps Engineer",
+        "company": "DeepMinded",
+        "category": "Cloud & DevOps",
+        "experience_years": 5,
+        "skills": [
+            "Prometheus",
+            "GitHub Actions",
+            "Bash",
+            "Terraform",
+            "Linux",
+            "Docker"
+        ],
+        "description": "We are looking for a skilled Cloud & DevOps Engineer to join the team at DeepMinded. In this role, you will apply technologies such as Prometheus, GitHub Actions, Bash, Terraform, Linux and Docker to solve interesting problems. Candidates should have 5 years of relevant experience.",
+        "location": "Seattle, WA (Hybrid)",
+        "type": "Contract"
+    },
+    {
+        "id": "job-108",
+        "title": "Cloud & DevOps Engineer",
+        "company": "SysAdmin Pro",
+        "category": "Cloud & DevOps",
+        "experience_years": 2,
+        "skills": [
+            "CI/CD",
+            "GitHub Actions",
+            "Bash",
+            "AWS",
+            "Docker"
+        ],
+        "description": "We are looking for a skilled Cloud & DevOps Engineer to join the team at SysAdmin Pro. In this role, you will apply technologies such as CI/CD, GitHub Actions, Bash, AWS and Docker to solve interesting problems. Candidates should have 2 years of relevant experience.",
+        "location": "San Francisco, CA (Hybrid)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-109",
+        "title": "Data Science Engineer",
+        "company": "SoftGrid",
+        "category": "Data Science",
+        "experience_years": 1,
+        "skills": [
+            "SQL",
+            "Seaborn",
+            "Pandas",
+            "Matplotlib",
+            "PowerBI",
+            "Python"
+        ],
+        "description": "We are looking for a skilled Data Science Engineer to join the team at SoftGrid. In this role, you will apply technologies such as SQL, Seaborn, Pandas, Matplotlib, PowerBI and Python to solve interesting problems. Candidates should have 1 years of relevant experience.",
+        "location": "Seattle, WA (Hybrid)",
+        "type": "Contract"
+    },
+    {
+        "id": "job-110",
+        "title": "Full Stack Development Engineer",
+        "company": "LogiCorp",
+        "category": "Full Stack Development",
+        "experience_years": 4,
+        "skills": [
+            "Node.js",
+            "TypeScript",
+            "React",
+            "GraphQL",
+            "Redis"
+        ],
+        "description": "We are looking for a skilled Full Stack Development Engineer to join the team at LogiCorp. In this role, you will apply technologies such as Node.js, TypeScript, React, GraphQL and Redis to solve interesting problems. Candidates should have 4 years of relevant experience.",
+        "location": "Seattle, WA (Hybrid)",
+        "type": "Contract"
+    },
+    {
+        "id": "job-111",
+        "title": "IT & Support Engineer",
+        "company": "StackForge",
+        "category": "IT & Support",
+        "experience_years": 3,
+        "skills": [
+            "Windows Server",
+            "Network Support",
+            "Hardware Management",
+            "Jira",
+            "Linux",
+            "Active Directory"
+        ],
+        "description": "We are looking for a skilled IT & Support Engineer to join the team at StackForge. In this role, you will apply technologies such as Windows Server, Network Support, Hardware Management, Jira, Linux and Active Directory to solve interesting problems. Candidates should have 3 years of relevant experience.",
+        "location": "Denver, CO (Remote)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-112",
+        "title": "Data Scientist (ML)",
+        "company": "DeepMinded",
+        "category": "Machine Learning",
+        "experience_years": 6,
+        "skills": [
+            "Explainable AI",
+            "LLMs",
+            "TensorFlow",
+            "Data Analysis"
+        ],
+        "description": "We are looking for a skilled Data Scientist (ML) to join the team at DeepMinded. In this role, you will apply technologies such as Explainable AI, LLMs, TensorFlow and Data Analysis to solve interesting problems. Candidates should have 6 years of relevant experience.",
+        "location": "San Francisco, CA (Hybrid)",
+        "type": "Contract"
+    },
+    {
+        "id": "job-113",
+        "title": "Data Science Intern Intern",
+        "company": "SysAdmin Pro",
+        "category": "Data Science",
+        "experience_years": 0,
+        "skills": [
+            "SQL",
+            "Seaborn",
+            "Matplotlib",
+            "Statistics",
+            "Tableau"
+        ],
+        "description": "We are looking for a skilled Data Science Intern Intern to join the team at SysAdmin Pro. In this role, you will apply technologies such as SQL, Seaborn, Matplotlib, Statistics and Tableau to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "Seattle, WA (Hybrid)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-114",
+        "title": "Systems Programmer",
+        "company": "CyberGuard",
+        "category": "Software Engineering",
+        "experience_years": 1,
+        "skills": [
+            "Git",
+            "PostgreSQL",
+            "Java",
+            "Data Structures",
+            "Python",
+            "Docker"
+        ],
+        "description": "We are looking for a skilled Systems Programmer to join the team at CyberGuard. In this role, you will apply technologies such as Git, PostgreSQL, Java, Data Structures, Python and Docker to solve interesting problems. Candidates should have 1 years of relevant experience.",
+        "location": "New York, NY (Hybrid)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-115",
+        "title": "Data Science Intern Intern",
+        "company": "AeroVelo",
+        "category": "Data Science",
+        "experience_years": 0,
+        "skills": [
+            "Python",
+            "PowerBI",
+            "Matplotlib",
+            "Statistics"
+        ],
+        "description": "We are looking for a skilled Data Science Intern Intern to join the team at AeroVelo. In this role, you will apply technologies such as Python, PowerBI, Matplotlib and Statistics to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "Austin, TX (On-site)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-116",
+        "title": "Cloud & DevOps Engineer",
+        "company": "AeroVelo",
+        "category": "Cloud & DevOps",
+        "experience_years": 2,
+        "skills": [
+            "AWS",
+            "Prometheus",
+            "Docker"
+        ],
+        "description": "We are looking for a skilled Cloud & DevOps Engineer to join the team at AeroVelo. In this role, you will apply technologies such as AWS, Prometheus and Docker to solve interesting problems. Candidates should have 2 years of relevant experience.",
+        "location": "Denver, CO (Remote)",
+        "type": "Contract"
+    },
+    {
+        "id": "job-117",
+        "title": "IT & Support Engineer",
+        "company": "CyberGuard",
+        "category": "IT & Support",
+        "experience_years": 6,
+        "skills": [
+            "Windows Server",
+            "Network Support",
+            "Hardware Management",
+            "Active Directory"
+        ],
+        "description": "We are looking for a skilled IT & Support Engineer to join the team at CyberGuard. In this role, you will apply technologies such as Windows Server, Network Support, Hardware Management and Active Directory to solve interesting problems. Candidates should have 6 years of relevant experience.",
+        "location": "New York, NY (Hybrid)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-118",
+        "title": "Full Stack Development Engineer",
+        "company": "SysAdmin Pro",
+        "category": "Full Stack Development",
+        "experience_years": 3,
+        "skills": [
+            "Node.js",
+            "MongoDB",
+            "GraphQL",
+            "React",
+            "Next.js"
+        ],
+        "description": "We are looking for a skilled Full Stack Development Engineer to join the team at SysAdmin Pro. In this role, you will apply technologies such as Node.js, MongoDB, GraphQL, React and Next.js to solve interesting problems. Candidates should have 3 years of relevant experience.",
+        "location": "Denver, CO (Remote)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-119",
+        "title": "Backend Developer",
+        "company": "SoftGrid",
+        "category": "Software Engineering",
+        "experience_years": 1,
+        "skills": [
+            "MongoDB",
+            "Git",
+            "RESTful APIs",
+            "PostgreSQL",
+            "Java",
+            "Docker"
+        ],
+        "description": "We are looking for a skilled Backend Developer to join the team at SoftGrid. In this role, you will apply technologies such as MongoDB, Git, RESTful APIs, PostgreSQL, Java and Docker to solve interesting problems. Candidates should have 1 years of relevant experience.",
+        "location": "New York, NY (Hybrid)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-120",
+        "title": "Control Systems Engineer",
+        "company": "QuantumCode",
+        "category": "Robotics",
+        "experience_years": 4,
+        "skills": [
+            "ROS2",
+            "Gazebo",
+            "SLAM",
+            "Computer Vision"
+        ],
+        "description": "We are looking for a skilled Control Systems Engineer to join the team at QuantumCode. In this role, you will apply technologies such as ROS2, Gazebo, SLAM and Computer Vision to solve interesting problems. Candidates should have 4 years of relevant experience.",
+        "location": "Seattle, WA (Hybrid)",
+        "type": "Contract"
+    },
+    {
+        "id": "job-121",
+        "title": "Cloud & DevOps Engineer",
+        "company": "DeepMinded",
+        "category": "Cloud & DevOps",
+        "experience_years": 3,
+        "skills": [
+            "Prometheus",
+            "Kubernetes",
+            "Linux",
+            "Bash"
+        ],
+        "description": "We are looking for a skilled Cloud & DevOps Engineer to join the team at DeepMinded. In this role, you will apply technologies such as Prometheus, Kubernetes, Linux and Bash to solve interesting problems. Candidates should have 3 years of relevant experience.",
+        "location": "Remote (US)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-122",
+        "title": "Cloud & DevOps Engineer",
+        "company": "CloudShield",
+        "category": "Cloud & DevOps",
+        "experience_years": 6,
+        "skills": [
+            "Grafana",
+            "Prometheus",
+            "GitHub Actions",
+            "Bash"
+        ],
+        "description": "We are looking for a skilled Cloud & DevOps Engineer to join the team at CloudShield. In this role, you will apply technologies such as Grafana, Prometheus, GitHub Actions and Bash to solve interesting problems. Candidates should have 6 years of relevant experience.",
+        "location": "Remote (US)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-123",
+        "title": "Cloud & DevOps Engineer",
+        "company": "NetScale",
+        "category": "Cloud & DevOps",
+        "experience_years": 5,
+        "skills": [
+            "Grafana",
+            "Linux",
+            "CI/CD"
+        ],
+        "description": "We are looking for a skilled Cloud & DevOps Engineer to join the team at NetScale. In this role, you will apply technologies such as Grafana, Linux and CI/CD to solve interesting problems. Candidates should have 5 years of relevant experience.",
+        "location": "Boston, MA (On-site)",
+        "type": "Contract"
+    },
+    {
+        "id": "job-124",
+        "title": "Cloud & DevOps Engineer",
+        "company": "DeepMinded",
+        "category": "Cloud & DevOps",
+        "experience_years": 1,
+        "skills": [
+            "Grafana",
+            "Terraform",
+            "Kubernetes",
+            "Bash"
+        ],
+        "description": "We are looking for a skilled Cloud & DevOps Engineer to join the team at DeepMinded. In this role, you will apply technologies such as Grafana, Terraform, Kubernetes and Bash to solve interesting problems. Candidates should have 1 years of relevant experience.",
+        "location": "Boston, MA (On-site)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-125",
+        "title": "IT & Support Intern Intern",
+        "company": "SoftGrid",
+        "category": "IT & Support",
+        "experience_years": 0,
+        "skills": [
+            "Jira",
+            "Active Directory",
+            "Linux",
+            "Customer Service"
+        ],
+        "description": "We are looking for a skilled IT & Support Intern Intern to join the team at SoftGrid. In this role, you will apply technologies such as Jira, Active Directory, Linux and Customer Service to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "Austin, TX (On-site)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-126",
+        "title": "Java Developer",
+        "company": "VectorLabs",
+        "category": "Software Engineering",
+        "experience_years": 6,
+        "skills": [
+            "MongoDB",
+            "Git",
+            "RESTful APIs",
+            "Data Structures",
+            "Go",
+            "Python"
+        ],
+        "description": "We are looking for a skilled Java Developer to join the team at VectorLabs. In this role, you will apply technologies such as MongoDB, Git, RESTful APIs, Data Structures, Go and Python to solve interesting problems. Candidates should have 6 years of relevant experience.",
+        "location": "Chicago, IL (Hybrid)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-127",
+        "title": "Cloud & DevOps Intern Intern",
+        "company": "QuantumCode",
+        "category": "Cloud & DevOps",
+        "experience_years": 0,
+        "skills": [
+            "Grafana",
+            "Prometheus",
+            "CI/CD"
+        ],
+        "description": "We are looking for a skilled Cloud & DevOps Intern Intern to join the team at QuantumCode. In this role, you will apply technologies such as Grafana, Prometheus and CI/CD to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "Denver, CO (Remote)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-128",
+        "title": "Backend Developer",
+        "company": "CyberGuard",
+        "category": "Software Engineering",
+        "experience_years": 1,
+        "skills": [
+            "Python",
+            "MongoDB",
+            "C#"
+        ],
+        "description": "We are looking for a skilled Backend Developer to join the team at CyberGuard. In this role, you will apply technologies such as Python, MongoDB and C# to solve interesting problems. Candidates should have 1 years of relevant experience.",
+        "location": "Boston, MA (On-site)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-129",
+        "title": "Data Scientist (ML)",
+        "company": "SysAdmin Pro",
+        "category": "Machine Learning",
+        "experience_years": 1,
+        "skills": [
+            "Python",
+            "Explainable AI",
+            "NLP",
+            "Keras"
+        ],
+        "description": "We are looking for a skilled Data Scientist (ML) to join the team at SysAdmin Pro. In this role, you will apply technologies such as Python, Explainable AI, NLP and Keras to solve interesting problems. Candidates should have 1 years of relevant experience.",
+        "location": "Remote (US)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-130",
+        "title": "Full Stack Development Engineer",
+        "company": "SoftGrid",
+        "category": "Full Stack Development",
+        "experience_years": 6,
+        "skills": [
+            "Node.js",
+            "Next.js",
+            "Express",
+            "GraphQL",
+            "Redis"
+        ],
+        "description": "We are looking for a skilled Full Stack Development Engineer to join the team at SoftGrid. In this role, you will apply technologies such as Node.js, Next.js, Express, GraphQL and Redis to solve interesting problems. Candidates should have 6 years of relevant experience.",
+        "location": "Boston, MA (On-site)",
+        "type": "Contract"
+    },
+    {
+        "id": "job-131",
+        "title": "IT & Support Engineer",
+        "company": "QuantumCode",
+        "category": "IT & Support",
+        "experience_years": 6,
+        "skills": [
+            "Windows Server",
+            "Hardware Management",
+            "Troubleshooting"
+        ],
+        "description": "We are looking for a skilled IT & Support Engineer to join the team at QuantumCode. In this role, you will apply technologies such as Windows Server, Hardware Management and Troubleshooting to solve interesting problems. Candidates should have 6 years of relevant experience.",
+        "location": "Chicago, IL (Hybrid)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-132",
+        "title": "Frontend Engineer",
+        "company": "CyberGuard",
+        "category": "Frontend Development",
+        "experience_years": 6,
+        "skills": [
+            "JavaScript",
+            "TailwindCSS",
+            "Webpack",
+            "React",
+            "CSS",
+            "Next.js"
+        ],
+        "description": "We are looking for a skilled Frontend Engineer to join the team at CyberGuard. In this role, you will apply technologies such as JavaScript, TailwindCSS, Webpack, React, CSS and Next.js to solve interesting problems. Candidates should have 6 years of relevant experience.",
+        "location": "Austin, TX (On-site)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-133",
+        "title": "Data Science Engineer",
+        "company": "SoftGrid",
+        "category": "Data Science",
+        "experience_years": 1,
+        "skills": [
+            "SQL",
+            "Seaborn",
+            "PowerBI",
+            "Statistics",
+            "Python"
+        ],
+        "description": "We are looking for a skilled Data Science Engineer to join the team at SoftGrid. In this role, you will apply technologies such as SQL, Seaborn, PowerBI, Statistics and Python to solve interesting problems. Candidates should have 1 years of relevant experience.",
+        "location": "Denver, CO (Remote)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-134",
+        "title": "Cloud & DevOps Engineer",
+        "company": "DeepMinded",
+        "category": "Cloud & DevOps",
+        "experience_years": 1,
+        "skills": [
+            "Grafana",
+            "Terraform",
+            "CI/CD",
+            "GitHub Actions"
+        ],
+        "description": "We are looking for a skilled Cloud & DevOps Engineer to join the team at DeepMinded. In this role, you will apply technologies such as Grafana, Terraform, CI/CD and GitHub Actions to solve interesting problems. Candidates should have 1 years of relevant experience.",
+        "location": "Boston, MA (On-site)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-135",
+        "title": "Full Stack Development Engineer",
+        "company": "DeepMinded",
+        "category": "Full Stack Development",
+        "experience_years": 1,
+        "skills": [
+            "Node.js",
+            "MongoDB",
+            "Express",
+            "React",
+            "Docker",
+            "Redis"
+        ],
+        "description": "We are looking for a skilled Full Stack Development Engineer to join the team at DeepMinded. In this role, you will apply technologies such as Node.js, MongoDB, Express, React, Docker and Redis to solve interesting problems. Candidates should have 1 years of relevant experience.",
+        "location": "San Francisco, CA (Hybrid)",
+        "type": "Contract"
+    },
+    {
+        "id": "job-136",
+        "title": "Backend Developer",
+        "company": "InnovaTech",
+        "category": "Software Engineering",
+        "experience_years": 3,
+        "skills": [
+            "MongoDB",
+            "C#",
+            "Java",
+            "Data Structures",
+            "Docker"
+        ],
+        "description": "We are looking for a skilled Backend Developer to join the team at InnovaTech. In this role, you will apply technologies such as MongoDB, C#, Java, Data Structures and Docker to solve interesting problems. Candidates should have 3 years of relevant experience.",
+        "location": "Remote (US)",
+        "type": "Contract"
+    },
+    {
+        "id": "job-137",
+        "title": "Robotics Software Engineer",
+        "company": "NetScale",
+        "category": "Robotics",
+        "experience_years": 6,
+        "skills": [
+            "Gazebo",
+            "Kinematics",
+            "ROS"
+        ],
+        "description": "We are looking for a skilled Robotics Software Engineer to join the team at NetScale. In this role, you will apply technologies such as Gazebo, Kinematics and ROS to solve interesting problems. Candidates should have 6 years of relevant experience.",
+        "location": "Denver, CO (Remote)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-138",
+        "title": "Cloud & DevOps Engineer",
+        "company": "DeepMinded",
+        "category": "Cloud & DevOps",
+        "experience_years": 3,
+        "skills": [
+            "Bash",
+            "Grafana",
+            "Terraform",
+            "AWS",
+            "Kubernetes",
+            "Docker"
+        ],
+        "description": "We are looking for a skilled Cloud & DevOps Engineer to join the team at DeepMinded. In this role, you will apply technologies such as Bash, Grafana, Terraform, AWS, Kubernetes and Docker to solve interesting problems. Candidates should have 3 years of relevant experience.",
+        "location": "Remote (US)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-139",
+        "title": "Full Stack Development Engineer",
+        "company": "NexWeb",
+        "category": "Full Stack Development",
+        "experience_years": 6,
+        "skills": [
+            "Node.js",
+            "Docker",
+            "Redis"
+        ],
+        "description": "We are looking for a skilled Full Stack Development Engineer to join the team at NexWeb. In this role, you will apply technologies such as Node.js, Docker and Redis to solve interesting problems. Candidates should have 6 years of relevant experience.",
+        "location": "Denver, CO (Remote)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-140",
+        "title": "Data Science Engineer",
+        "company": "LogiCorp",
+        "category": "Data Science",
+        "experience_years": 6,
+        "skills": [
+            "SQL",
+            "Seaborn",
+            "R",
+            "Matplotlib",
+            "Python",
+            "Pandas"
+        ],
+        "description": "We are looking for a skilled Data Science Engineer to join the team at LogiCorp. In this role, you will apply technologies such as SQL, Seaborn, R, Matplotlib, Python and Pandas to solve interesting problems. Candidates should have 6 years of relevant experience.",
+        "location": "Remote (US)",
+        "type": "Part-time"
+    },
+    {
+        "id": "job-141",
+        "title": "IT & Support Intern Intern",
+        "company": "NexWeb",
+        "category": "IT & Support",
+        "experience_years": 0,
+        "skills": [
+            "Windows Server",
+            "Network Support",
+            "Troubleshooting",
+            "Hardware Management",
+            "Customer Service",
+            "Linux"
+        ],
+        "description": "We are looking for a skilled IT & Support Intern Intern to join the team at NexWeb. In this role, you will apply technologies such as Windows Server, Network Support, Troubleshooting, Hardware Management, Customer Service and Linux to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "Seattle, WA (Hybrid)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-142",
+        "title": "Full Stack Development Intern Intern",
+        "company": "QuantumCode",
+        "category": "Full Stack Development",
+        "experience_years": 0,
+        "skills": [
+            "Node.js",
+            "MongoDB",
+            "TypeScript",
+            "Docker",
+            "Next.js"
+        ],
+        "description": "We are looking for a skilled Full Stack Development Intern Intern to join the team at QuantumCode. In this role, you will apply technologies such as Node.js, MongoDB, TypeScript, Docker and Next.js to solve interesting problems. Candidates should have 0 years of relevant experience.",
+        "location": "Chicago, IL (Hybrid)",
+        "type": "Internship"
+    },
+    {
+        "id": "job-143",
+        "title": "Full Stack Development Engineer",
+        "company": "VectorLabs",
+        "category": "Full Stack Development",
+        "experience_years": 3,
+        "skills": [
+            "React",
+            "Node.js",
+            "MongoDB",
+            "Next.js"
+        ],
+        "description": "We are looking for a skilled Full Stack Development Engineer to join the team at VectorLabs. In this role, you will apply technologies such as React, Node.js, MongoDB and Next.js to solve interesting problems. Candidates should have 3 years of relevant experience.",
+        "location": "Boston, MA (On-site)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-144",
+        "title": "Cloud & DevOps Engineer",
+        "company": "AeroVelo",
+        "category": "Cloud & DevOps",
+        "experience_years": 3,
+        "skills": [
+            "Prometheus",
+            "Bash",
+            "Grafana",
+            "AWS",
+            "Kubernetes",
+            "Linux"
+        ],
+        "description": "We are looking for a skilled Cloud & DevOps Engineer to join the team at AeroVelo. In this role, you will apply technologies such as Prometheus, Bash, Grafana, AWS, Kubernetes and Linux to solve interesting problems. Candidates should have 3 years of relevant experience.",
+        "location": "Boston, MA (On-site)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-145",
+        "title": "Cloud & DevOps Engineer",
+        "company": "SoftGrid",
+        "category": "Cloud & DevOps",
+        "experience_years": 5,
+        "skills": [
+            "CI/CD",
+            "GitHub Actions",
+            "Terraform",
+            "Linux",
+            "Docker"
+        ],
+        "description": "We are looking for a skilled Cloud & DevOps Engineer to join the team at SoftGrid. In this role, you will apply technologies such as CI/CD, GitHub Actions, Terraform, Linux and Docker to solve interesting problems. Candidates should have 5 years of relevant experience.",
+        "location": "New York, NY (Hybrid)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-146",
+        "title": "Data Scientist (ML)",
+        "company": "CloudShield",
+        "category": "Machine Learning",
+        "experience_years": 1,
+        "skills": [
+            "LLMs",
+            "PyTorch",
+            "Explainable AI",
+            "Data Analysis",
+            "TensorFlow"
+        ],
+        "description": "We are looking for a skilled Data Scientist (ML) to join the team at CloudShield. In this role, you will apply technologies such as LLMs, PyTorch, Explainable AI, Data Analysis and TensorFlow to solve interesting problems. Candidates should have 1 years of relevant experience.",
+        "location": "Chicago, IL (Hybrid)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-147",
+        "title": "Cloud & DevOps Engineer",
+        "company": "CyberGuard",
+        "category": "Cloud & DevOps",
+        "experience_years": 4,
+        "skills": [
+            "AWS",
+            "Prometheus",
+            "CI/CD"
+        ],
+        "description": "We are looking for a skilled Cloud & DevOps Engineer to join the team at CyberGuard. In this role, you will apply technologies such as AWS, Prometheus and CI/CD to solve interesting problems. Candidates should have 4 years of relevant experience.",
+        "location": "Boston, MA (On-site)",
+        "type": "Full-time"
+    },
+    {
+        "id": "job-148",
+        "title": "IT & Support Engineer",
+        "company": "DeepMinded",
+        "category": "IT & Support",
+        "experience_years": 5,
+        "skills": [
+            "Hardware Management",
+            "Linux",
+            "Customer Service"
+        ],
+        "description": "We are looking for a skilled IT & Support Engineer to join the team at DeepMinded. In this role, you will apply technologies such as Hardware Management, Linux and Customer Service to solve interesting problems. Candidates should have 5 years of relevant experience.",
+        "location": "New York, NY (Hybrid)",
+        "type": "Contract"
+    },
+    {
+        "id": "job-149",
+        "title": "Data Scientist (ML)",
+        "company": "DeepMinded",
+        "category": "Machine Learning",
+        "experience_years": 1,
+        "skills": [
+            "PyTorch",
+            "Python",
+            "Data Analysis",
+            "Keras"
+        ],
+        "description": "We are looking for a skilled Data Scientist (ML) to join the team at DeepMinded. In this role, you will apply technologies such as PyTorch, Python, Data Analysis and Keras to solve interesting problems. Candidates should have 1 years of relevant experience.",
+        "location": "New York, NY (Hybrid)",
+        "type": "Contract"
+    },
+    {
+        "id": "job-150",
+        "title": "IT & Support Engineer",
+        "company": "DeepMinded",
+        "category": "IT & Support",
+        "experience_years": 6,
+        "skills": [
+            "Network Support",
+            "Linux",
+            "Active Directory"
+        ],
+        "description": "We are looking for a skilled IT & Support Engineer to join the team at DeepMinded. In this role, you will apply technologies such as Network Support, Linux and Active Directory to solve interesting problems. Candidates should have 6 years of relevant experience.",
+        "location": "Austin, TX (On-site)",
+        "type": "Contract"
     }
 ]

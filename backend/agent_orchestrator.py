@@ -2,137 +2,74 @@ import os
 import re
 import json
 import csv
+import time
+import asyncio
 import urllib.parse
 import httpx
 from dotenv import load_dotenv
-from hindsight_helper import HindsightMemoryManager
+from memory_store import LocalMemoryManager
 from hiring_agent_wrapper import evaluate_candidate_resume, evaluate_candidate_profile
+from ats_scorer import score_resume_against_jd, parse_jd_deterministically
 from groq import Groq
-import logging
-
-# Silence verbose cascadeflow logs
-logging.getLogger("cascadeflow").setLevel(logging.ERROR)
-
-# Import cascadeflow components
-from cascadeflow import CascadeAgent, ModelConfig
-from cascadeflow.providers.base import BaseProvider, ModelResponse
-import cascadeflow.providers as cf_providers
 
 # Load environment variables
 load_dotenv()
 
-# Define custom GeminiProvider to add native Google AI Studio support to Cascadeflow
-class GeminiProvider(BaseProvider):
-    def __init__(self, api_key=None, retry_config=None, http_config=None):
-        super().__init__(api_key=api_key, retry_config=retry_config, http_config=http_config)
-        self.api_key = api_key or os.getenv("GEMINI_API_KEY")
-        
-    def _load_api_key(self):
-        return os.getenv("GEMINI_API_KEY")
-        
-    def _check_logprobs_support(self):
+FLAGSHIP_MODEL = os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b")
+GEMINI_FALLBACK_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
+
+# Groq organization quota budgets (configurable via env)
+GROQ_OTPM_LIMIT = int(os.getenv("GROQ_OTPM_LIMIT", "1000"))
+GROQ_TPM_LIMIT = int(os.getenv("GROQ_TPM_LIMIT", "8000"))
+GROQ_SAFE_MAX_OUTPUT_TOKENS = max(200, int(GROQ_OTPM_LIMIT * 0.7))
+
+# Sliding 60s window of (timestamp, reserved_output_tokens) for concurrent quota awareness
+_groq_otpm_window: list = []
+_groq_budget_lock = asyncio.Lock()
+_user_pipeline_locks: dict = {}
+
+# Initialize Groq client if API key is configured
+_groq_api_key = os.getenv("GROQ_API_KEY")
+groq_client = Groq(api_key=_groq_api_key) if _groq_api_key else None
+
+
+def _get_user_lock(user_id: str) -> asyncio.Lock:
+    lock = _user_pipeline_locks.get(user_id)
+    if lock is None:
+        lock = asyncio.Lock()
+        _user_pipeline_locks[user_id] = lock
+    return lock
+
+
+def _estimate_tokens(messages: list) -> int:
+    total_chars = sum(len(str(m.get("content", ""))) for m in messages)
+    return max(1, total_chars // 4)
+
+
+def _is_groq_limit_error(err: Exception) -> bool:
+    msg = str(err).lower()
+    return any(
+        marker in msg
+        for marker in ("429", "413", "rate_limit_exceeded", "request too large", "otpm", "tpm", "tokens per minute")
+    )
+
+
+async def _reserve_groq_budget(estimated_input_tokens: int, max_tokens: int) -> bool:
+    """Validates that the request fits within Groq TPM and 60s sliding OTPM limits."""
+    if max_tokens > GROQ_SAFE_MAX_OUTPUT_TOKENS:
         return False
-        
-    def estimate_cost(self, tokens: int, model: str) -> float:
-        return (tokens / 1000) * 0.000075
-        
-    async def _stream_impl(self, prompt: str, model: str, max_tokens: int = 4096, temperature: float = 0.7, system_prompt=None, **kwargs):
-        res = await self._complete_impl(prompt=prompt, model=model, max_tokens=max_tokens, temperature=temperature, system_prompt=system_prompt, **kwargs)
-        yield res.content
-        
-    async def _complete_impl(self, prompt=None, model="", max_tokens=4096, temperature=0.7, system_prompt=None, messages=None, **kwargs):
-        import httpx
-        import time
-        
-        msgs = []
-        if system_prompt:
-            msgs.append({"role": "system", "content": system_prompt})
-        if messages:
-            msgs.extend(messages)
-        elif prompt:
-            msgs.append({"role": "user", "content": prompt})
-            
-        gemini_contents = []
-        system_instruction = None
-        
-        for m in msgs:
-            role = m["role"]
-            if role == "system":
-                system_instruction = {"parts": [{"text": m["content"]}]}
-                continue
-            if role == "assistant":
-                role = "model"
-            gemini_contents.append({
-                "role": role,
-                "parts": [{"text": m["content"]}]
-            })
-            
-        payload = {
-            "contents": gemini_contents,
-            "generationConfig": {
-                "temperature": temperature,
-                "maxOutputTokens": max_tokens
-            }
-        }
-        if system_instruction:
-            payload["systemInstruction"] = system_instruction
-            
-        gemini_model = model or "gemini-3.1-flash-lite"
-        if "/" in gemini_model:
-            gemini_model = gemini_model.split("/")[-1]
-            
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{gemini_model}:generateContent?key={self.api_key}"
-        
-        start_time = time.time()
-        async with httpx.AsyncClient(timeout=180.0) as client:
-            resp = await client.post(url, json=payload, headers={"Content-Type": "application/json"})
-            resp.raise_for_status()
-            resp_data = resp.json()
-            
-            parts = resp_data["candidates"][0]["content"]["parts"]
-            actual_text = ""
-            for part in parts:
-                if not part.get("thought", False):
-                    actual_text += part.get("text", "")
-            
-            latency_ms = (time.time() - start_time) * 1000
-            prompt_text = "".join(m["content"] for m in msgs)
-            prompt_tokens = len(prompt_text) // 4
-            completion_tokens = len(actual_text) // 4
-            tokens_used = prompt_tokens + completion_tokens
-            
-            cost = self.estimate_cost(tokens_used, gemini_model)
-            
-            response = ModelResponse(
-                content=actual_text.strip(),
-                model=gemini_model,
-                provider="gemini",
-                cost=cost,
-                tokens_used=tokens_used,
-                confidence=0.85,
-                latency_ms=latency_ms,
-                metadata={"finish_reason": "stop"}
-            )
-            return response
+    if estimated_input_tokens + max_tokens > GROQ_TPM_LIMIT:
+        return False
 
-# Register custom GeminiProvider under "custom" key in PROVIDER_REGISTRY
-cf_providers.PROVIDER_REGISTRY["custom"] = GeminiProvider
+    now = time.monotonic()
+    async with _groq_budget_lock:
+        _groq_otpm_window[:] = [(ts, tok) for ts, tok in _groq_otpm_window if now - ts < 60.0]
+        used_output = sum(tok for _, tok in _groq_otpm_window)
+        if used_output + max_tokens > GROQ_OTPM_LIMIT:
+            return False
+        _groq_otpm_window.append((now, max_tokens))
+        return True
 
-FLAGSHIP_MODEL = "llama-3.3-70b-versatile"
-
-# Initialize Groq client
-groq_client = Groq(api_key=os.getenv("GROQ_API_KEY"))
-
-# Define CascadeAgent configurations
-quick_models = [
-    ModelConfig(name="llama-3.3-70b-versatile", provider="groq", cost=0.00015),
-    ModelConfig(name="gemini-3.1-flash-lite", provider="custom", cost=0.000075, api_key=os.getenv("GEMINI_API_KEY"))
-]
-
-flagship_models = [
-    ModelConfig(name="llama-3.3-70b-versatile", provider="groq", cost=0.00015),
-    ModelConfig(name="gemini-3.1-flash-lite", provider="custom", cost=0.000075, api_key=os.getenv("GEMINI_API_KEY"))
-]
 
 def update_status(user_id: str, stage: str, details: str = ""):
     """Updates the execution status file for real-time dashboard progress tracking."""
@@ -144,57 +81,162 @@ def update_status(user_id: str, stage: str, details: str = ""):
     except Exception:
         pass
 
-async def safe_groq_only_completion(messages: list, temperature: float = 0.1, max_retries: int = 4) -> str:
-    """Queries Groq/Gemini models using Cascadeflow for quick task parsing and routing."""
-    try:
-        agent = CascadeAgent(models=quick_models, verbose=False)
-        res = await agent.run(query=messages, max_tokens=2000, temperature=temperature)
-        return res.content.strip()
-    except Exception as e:
-        print(f"Cascadeflow quick query failed: {e}")
-        # Fallback to direct Gemini REST
-        api_key = os.getenv("GEMINI_API_KEY")
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key={api_key}"
-        try:
-            gemini_contents = []
-            for m in messages:
-                role = m["role"]
-                if role == "assistant":
-                    role = "model"
-                gemini_contents.append({"role": role, "parts": [{"text": m["content"]}]})
-            async with httpx.AsyncClient(timeout=120.0) as client:
-                resp = await client.post(url, json={"contents": gemini_contents, "generationConfig": {"temperature": temperature}})
-                if resp.status_code == 200:
-                    return resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
-        except Exception:
-            pass
-        raise e
 
-async def safe_groq_completion(model: str, messages: list, temperature: float = 0.2, max_retries: int = 6) -> str:
-    """Queries Groq/Gemini models using Cascadeflow for deep reasoning and resume generation tasks."""
-    try:
-        agent = CascadeAgent(models=flagship_models, verbose=False)
-        res = await agent.run(query=messages, max_tokens=4000, temperature=temperature)
-        return res.content.strip()
-    except Exception as e:
-        print(f"Cascadeflow deep query failed: {e}")
-        # Fallback to direct Gemini REST
-        api_key = os.getenv("GEMINI_API_KEY")
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key={api_key}"
+async def _call_gemini_rest(
+    messages: list,
+    temperature: float = 0.2,
+    max_tokens: int = 4000,
+    max_retries: int = 3
+) -> str:
+    """Calls Google Gemini REST API with exponential backoff for 503/429 errors and safe logging."""
+    api_key = os.getenv("GEMINI_API_KEY")
+    if not api_key:
+        raise RuntimeError("GEMINI_API_KEY is not configured.")
+
+    gemini_contents = []
+    system_instruction = None
+    for m in messages:
+        role = m["role"]
+        if role == "system":
+            system_instruction = {"parts": [{"text": m["content"]}]}
+            continue
+        if role == "assistant":
+            role = "model"
+        gemini_contents.append({"role": role, "parts": [{"text": m["content"]}]})
+
+    payload = {
+        "contents": gemini_contents,
+        "generationConfig": {
+            "temperature": temperature,
+            "maxOutputTokens": max_tokens
+        }
+    }
+    if system_instruction:
+        payload["systemInstruction"] = system_instruction
+
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_FALLBACK_MODEL}:generateContent"
+    last_status = None
+    last_err = None
+
+    for attempt in range(max_retries):
         try:
-            gemini_contents = []
-            for m in messages:
-                role = m["role"]
-                if role == "assistant":
-                    role = "model"
-                gemini_contents.append({"role": role, "parts": [{"text": m["content"]}]})
             async with httpx.AsyncClient(timeout=120.0) as client:
-                resp = await client.post(url, json={"contents": gemini_contents, "generationConfig": {"temperature": temperature}})
-                if resp.status_code == 200:
-                    return resp.json()["candidates"][0]["content"]["parts"][0]["text"].strip()
-        except Exception:
-            pass
-        raise e
+                resp = await client.post(
+                    url,
+                    params={"key": api_key},
+                    json=payload,
+                    headers={"Content-Type": "application/json"}
+                )
+            last_status = resp.status_code
+            if resp.status_code == 200:
+                resp_data = resp.json()
+                parts = resp_data["candidates"][0]["content"]["parts"]
+                actual_text = "".join(
+                    part.get("text", "") for part in parts if not part.get("thought", False)
+                )
+                return actual_text.strip()
+
+            if resp.status_code in (429, 500, 502, 503, 504):
+                wait_s = 2.0 * (2 ** attempt)
+                print(
+                    f"[Gemini] HTTP {resp.status_code} (attempt {attempt + 1}/{max_retries}). "
+                    f"Retrying in {wait_s:.1f}s..."
+                )
+                if attempt < max_retries - 1:
+                    await asyncio.sleep(wait_s)
+                    continue
+                raise RuntimeError(f"Gemini unavailable after {max_retries} attempts (HTTP {resp.status_code}).")
+
+            raise RuntimeError(f"Gemini returned non-retryable HTTP {resp.status_code}.")
+        except httpx.RequestError as req_err:
+            last_err = type(req_err).__name__
+            wait_s = 2.0 * (2 ** attempt)
+            print(f"[Gemini] Network error ({last_err}) on attempt {attempt + 1}/{max_retries}. Retrying in {wait_s:.1f}s...")
+            if attempt < max_retries - 1:
+                await asyncio.sleep(wait_s)
+                continue
+
+    raise RuntimeError(f"Gemini fallback failed after {max_retries} attempts (status={last_status}, err={last_err}).")
+
+
+async def _call_llm_with_fallback(
+    messages: list,
+    model: str = FLAGSHIP_MODEL,
+    temperature: float = 0.2,
+    max_tokens: int = 700,
+    max_retries: int = 2
+) -> str:
+    """Queries Groq within OTPM/TPM budget and falls back to Gemini REST API intelligently."""
+    last_error = None
+    est_input = _estimate_tokens(messages)
+
+    if groq_client is not None:
+        can_use_groq = await _reserve_groq_budget(est_input, max_tokens)
+        if not can_use_groq:
+            print(
+                f"[Groq] Skipping call: est_in={est_input}, max_out={max_tokens} "
+                f"exceeds OTPM({GROQ_OTPM_LIMIT})/TPM({GROQ_TPM_LIMIT}) budget. Routing to Gemini."
+            )
+        else:
+            target_model = model or FLAGSHIP_MODEL
+            for attempt in range(max_retries):
+                try:
+                    completion = await asyncio.to_thread(
+                        groq_client.chat.completions.create,
+                        model=target_model,
+                        messages=messages,
+                        temperature=temperature,
+                        max_tokens=max_tokens
+                    )
+                    return completion.choices[0].message.content.strip()
+                except Exception as e:
+                    last_error = e
+                    if _is_groq_limit_error(e):
+                        print(f"[Groq] Token/rate limit reached ({type(e).__name__}); falling back to Gemini immediately.")
+                        break
+                    print(f"[Groq] Transient error (attempt {attempt + 1}/{max_retries}): {type(e).__name__}")
+                    if attempt < max_retries - 1:
+                        await asyncio.sleep(1.5 * (attempt + 1))
+
+    try:
+        return await _call_gemini_rest(messages=messages, temperature=temperature, max_tokens=max_tokens)
+    except Exception as gemini_err:
+        if last_error is not None:
+            raise RuntimeError(f"Both Groq and Gemini unavailable ({gemini_err})") from gemini_err
+        raise
+
+
+async def safe_groq_only_completion(
+    messages: list,
+    temperature: float = 0.1,
+    max_retries: int = 2,
+    max_tokens: int = 550
+) -> str:
+    """Queries Groq/Gemini for compact JSON/routing tasks within the Groq OTPM budget."""
+    return await _call_llm_with_fallback(
+        messages=messages,
+        model=FLAGSHIP_MODEL,
+        temperature=temperature,
+        max_tokens=max_tokens,
+        max_retries=min(max_retries, 2)
+    )
+
+
+async def safe_groq_completion(
+    model: str,
+    messages: list,
+    temperature: float = 0.2,
+    max_retries: int = 2,
+    max_tokens: int = 3200
+) -> str:
+    """Queries LLM for long-form generation (LaTeX/prep), routing over-budget outputs to Gemini."""
+    return await _call_llm_with_fallback(
+        messages=messages,
+        model=model or FLAGSHIP_MODEL,
+        temperature=temperature,
+        max_tokens=max_tokens,
+        max_retries=min(max_retries, 2)
+    )
 
 def clean_latex_special_chars(latex_code: str) -> str:
     """Regex-based helper to escape unescaped special characters (&, %, _) in plain LaTeX text."""
@@ -261,84 +303,93 @@ async def compile_latex_to_pdf(latex_code: str, output_path: str) -> bool:
     success, _ = await compile_latex_to_pdf_with_log(latex_code, output_path)
     return success
 
+def _extract_json_object(raw_text: str) -> dict:
+    """Safely extracts and parses a JSON object from LLM output."""
+    text = (raw_text or "").strip()
+    if "</think>" in text:
+        text = text.split("</think>")[-1].strip()
+    if text.startswith("```json"):
+        text = text[7:]
+    elif text.startswith("```"):
+        text = text[3:]
+    if text.endswith("```"):
+        text = text[:-3]
+    text = text.strip()
+    try:
+        return json.loads(text)
+    except Exception:
+        match = re.search(r"\{[\s\S]*\}", text)
+        if match:
+            return json.loads(match.group(0))
+        raise
+
+
 async def parse_job_description(jd_text: str) -> dict:
-    """Parses JD and extracts JSON schema using Qwen 3.6 27b."""
-    prompt = f"""
-Analyze the following Job Description (JD) and extract details into a JSON object:
+    """Parses JD into compact JSON, with deterministic fallback when LLMs are unavailable."""
+    prompt = f"""Extract job details into compact JSON:
 {{
   "company": "Company Name",
   "role": "Job Title",
-  "skills": ["List", "of", "required", "skills", "and", "technologies"],
-  "location": "Location info",
+  "skills": ["skill1", "skill2"],
+  "location": "Location",
   "type": "Full-time/Internship/Contract",
   "experience_years": 0
 }}
 
-Job Description:
-{jd_text}
+JD:
+{(jd_text or '')[:3500]}
 
-Return ONLY raw JSON block. No explanation, no markdown ticks.
-"""
-    res_text = await safe_groq_only_completion(
-        messages=[{"role": "user", "content": prompt}],
-        temperature=0.1
-    )
-    
-    # Strip thoughts or markdown blocks
-    if "</think>" in res_text:
-        res_text = res_text.split("</think>")[-1].strip()
-    if res_text.startswith("```json"):
-        res_text = res_text[7:]
-    if res_text.endswith("```"):
-        res_text = res_text[:-3]
+Return ONLY valid JSON."""
     try:
-        return json.loads(res_text.strip())
+        res_text = await safe_groq_only_completion(
+            messages=[{"role": "user", "content": prompt}],
+            temperature=0.1,
+            max_tokens=300
+        )
+        parsed = _extract_json_object(res_text)
+        if isinstance(parsed, dict) and parsed.get("role"):
+            return parsed
     except Exception as e:
-        print("Failed to parse JD JSON. Content was:", res_text)
-        return {
-            "company": "Unknown Company",
-            "role": "Software Engineer",
-            "skills": [],
-            "location": "Remote",
-            "type": "Full-time",
-            "experience_years": 0
-        }
+        print(f"[JD Parser] LLM unavailable or failed ({type(e).__name__}); using deterministic JD parser.")
+    return parse_jd_deterministically(jd_text)
+
 
 async def evaluate_eligibility(user_id: str, parsed_jd: dict, profile_summary: str) -> dict:
-    """Compares JD skills/details with profile summary using Qwen 3.6 27b."""
-    prompt = f"""
-Compare the candidate's profile against the Job Description requirements.
+    """Evaluates candidate eligibility with compact JSON and deterministic fallback."""
+    prompt = f"""Compare candidate profile vs JD requirements.
 
-Candidate Profile Summary:
-{profile_summary}
+Profile:
+{(profile_summary or '')[:3500]}
 
-Job Description Details:
-{json.dumps(parsed_jd, indent=2)}
+JD:
+{json.dumps(parsed_jd)}
 
-Decide if the candidate is eligible for this role. For example, if a role requires a Senior Developer (5+ years exp) and the candidate is a student with 0-1 years exp, this is a Total Mismatch. If the role matches their tech stack and level, it's a High Alignment.
-
-Output your evaluation in this JSON format:
+Return ONLY compact JSON:
 {{
   "match_percentage": 85,
-  "status": "Eligible / Reject",
+  "status": "Eligible",
   "reason": "1 sentence explanation"
-}}
-Return ONLY the raw JSON block. No markdown, no comments.
-"""
-    res_text = await safe_groq_only_completion(
-        messages=[{"role": "user", "content": prompt}],
-        temperature=0.1
-    )
-    if "</think>" in res_text:
-        res_text = res_text.split("</think>")[-1].strip()
-    if res_text.startswith("```json"):
-        res_text = res_text[7:]
-    if res_text.endswith("```"):
-        res_text = res_text[:-3]
+}}"""
     try:
-        return json.loads(res_text.strip())
-    except Exception:
-        return {"match_percentage": 50, "status": "Eligible", "reason": "Evaluated manually."}
+        res_text = await safe_groq_only_completion(
+            messages=[{"role": "user", "content": prompt}],
+            temperature=0.1,
+            max_tokens=180
+        )
+        parsed = _extract_json_object(res_text)
+        if isinstance(parsed, dict) and "match_percentage" in parsed:
+            return parsed
+    except Exception as e:
+        print(f"[Eligibility] LLM unavailable or failed ({type(e).__name__}); using deterministic eligibility check.")
+
+    det = score_resume_against_jd(profile_summary, parsed_jd)
+    score = det["total_score"]
+    status = "Eligible" if score >= 30 else "Reject"
+    return {
+        "match_percentage": round(score),
+        "status": status,
+        "reason": f"Deterministic alignment score: {score}/100 ({len(det['matched_skills'])} matched skills)."
+    }
 
 async def generate_resume_latex(
     parsed_jd: dict, 
@@ -675,55 +726,191 @@ Provide two outreach messages in Markdown:
         outreach_text = outreach_text.split("</think>")[-1].strip()
     return clean_latex_code(prep_text.strip()), outreach_text.strip()
 
-async def get_quick_ats_score(latex_code: str, parsed_jd: dict) -> dict:
-    """Fast, text-based evaluator that scores a resume against the JD using Groq llama-3.3-70b-versatile."""
-    prompt = f"""
-You are an ATS Scoring Assistant running llama-3.3-70b-versatile.
-Your task is to grade the following LaTeX resume against the target Job Description on a scale from 0 to 100.
-Identify matching skills, project alignment, and potential gaps.
+def _build_deterministic_resume_latex(
+    parsed_jd: dict,
+    profile_summary: str,
+    candidate_name: str,
+    candidate_phone: str,
+    candidate_email: str,
+    candidate_linkedin: str,
+    candidate_github: str
+) -> str:
+    """Builds a clean, compile-ready LaTeX resume without LLM calls when both providers are unavailable."""
+    safe_name = clean_latex_special_chars(candidate_name or "Candidate")
+    safe_phone = clean_latex_special_chars(candidate_phone or "")
+    safe_email = clean_latex_special_chars(candidate_email or "candidate@example.com")
+    linkedin_url = candidate_linkedin if candidate_linkedin.startswith("http") else f"https://{candidate_linkedin}" if candidate_linkedin else "https://linkedin.com"
+    github_url = candidate_github if candidate_github.startswith("http") else f"https://{candidate_github}" if candidate_github else "https://github.com"
 
-Job Description:
-{json.dumps(parsed_jd, indent=2)}
+    # Extract concise skill/project/education lines from profile_summary
+    lines = [ln.strip(" -*\t") for ln in (profile_summary or "").splitlines() if ln.strip() and not ln.strip().startswith("#")]
+    skill_lines = [ln for ln in lines if any(k in ln.lower() for k in ("languages:", "frameworks", "tools:", "ai/ml", "concepts:"))][:5]
+    bullet_lines = [ln for ln in lines if len(ln) > 25 and ln not in skill_lines][:6]
 
-LaTeX Resume:
-{latex_code}
+    skills_tex = "\n    ".join(
+        f"\\item{{{clean_latex_special_chars(s[:140])}}} \\\\" for s in (skill_lines or [", ".join(parsed_jd.get("skills", [])[:8]) or "Python, Software Engineering"])
+    )
+    bullets_tex = "\n      ".join(
+        f"\\item\\small{{{clean_latex_special_chars(b[:180])}}}" for b in (bullet_lines or ["Engineered and deployed full-stack software projects aligned with production requirements."])
+    )
 
-Return ONLY a valid JSON object in this format:
+    return rf"""\documentclass[letterpaper,9pt]{{article}}
+\usepackage[empty]{{fullpage}}
+\usepackage{{titlesec}}
+\usepackage[hidelinks]{{hyperref}}
+\usepackage{{enumitem}}
+\begin{{document}}
+\begin{{center}}
+    \textbf{{\Huge \scshape {safe_name}}} \\ \vspace{{2pt}}
+    \small {safe_phone} $|$ \href{{mailto:{candidate_email}}}{{\underline{{{safe_email}}}}} $|$
+    \href{{{linkedin_url}}}{{\underline{{LinkedIn}}}} $|$
+    \href{{{github_url}}}{{\underline{{GitHub}}}}
+\end{{center}}
+
+\section{{Technical Skills}}
+\begin{{itemize}}[leftmargin=0.15in, label={{}}]
+    \small{{{skills_tex}}}
+\end{{itemize}}
+
+\section{{Projects \& Experience}}
+\begin{{itemize}}[leftmargin=0.15in]
+    {bullets_tex}
+\end{{itemize}}
+
+\section{{Education}}
+\begin{{itemize}}[leftmargin=0.15in, label={{}}]
+    \small{{\item{{B.Tech in Computer Science and Engineering}}}}
+\end{{itemize}}
+\end{{document}}"""
+
+
+async def get_quick_ats_score(latex_code: str, parsed_jd: dict, jd_text: str = "") -> dict:
+    """Deterministic ATS scorer (zero LLM calls). Returns component scores, matched/missing keywords, and improvements."""
+    return score_resume_against_jd(latex_code, parsed_jd, jd_text=jd_text)
+
+
+async def get_ats_improvement_suggestions(
+    resume_text: str,
+    parsed_jd: dict,
+    det_score: dict,
+    previous_suggestions: list
+) -> dict:
+    """Uses compact JSON LLM output (<=500 tokens) for targeted ATS recommendations, with deterministic fallback."""
+    fallback = {
+        "matched_skills": det_score.get("matched_skills", [])[:10],
+        "missing_skills": det_score.get("missing_skills", [])[:8],
+        "weak_sections": det_score.get("weak_sections", [])[:4],
+        "recommendations": [
+            r for r in det_score.get("improvements", [])
+            if r not in previous_suggestions
+        ][:3] or ["Tighten bullet phrasing to highlight measurable engineering impact."]
+    }
+
+    prompt = f"""Analyze ATS gaps and return ONLY compact JSON. Do NOT repeat prior suggestions.
+
+Target Role: {parsed_jd.get('role')} at {parsed_jd.get('company')}
+JD Skills: {json.dumps((parsed_jd.get('skills') or [])[:12])}
+Deterministic Score: {det_score.get('total_score')}/100
+Missing Keywords: {json.dumps(det_score.get('missing_keywords', [])[:10])}
+Missing Skills: {json.dumps(det_score.get('missing_skills', [])[:8])}
+Weak Sections: {json.dumps(det_score.get('weak_sections', [])[:4])}
+Already Tried Suggestions: {json.dumps(previous_suggestions[-6:])}
+
+Resume Snippet:
+{(resume_text or '')[:2200]}
+
+Return ONLY valid JSON:
 {{
-  "total_score": 85,
-  "improvements": ["Highlight Supabase database experiences", "Explain role on the web frontend"]
-}}
-"""
+  "matched_skills": ["skill1"],
+  "missing_skills": ["skill2"],
+  "weak_sections": ["Projects"],
+  "recommendations": ["concise factual action 1", "concise factual action 2"]
+}}"""
     try:
         res = await safe_groq_only_completion(
             messages=[{"role": "user", "content": prompt}],
-            temperature=0.1
+            temperature=0.1,
+            max_tokens=450
         )
-        if "</think>" in res:
-            res = res.split("</think>")[-1].strip()
-        if res.startswith("```json"):
-            res = res[7:]
-        if res.endswith("```"):
-            res = res[:-3]
-        return json.loads(res.strip())
+        parsed = _extract_json_object(res)
+        recs = [
+            str(r).strip() for r in (parsed.get("recommendations") or [])
+            if str(r).strip() and str(r).strip() not in previous_suggestions
+        ]
+        return {
+            "matched_skills": parsed.get("matched_skills") or fallback["matched_skills"],
+            "missing_skills": parsed.get("missing_skills") or fallback["missing_skills"],
+            "weak_sections": parsed.get("weak_sections") or fallback["weak_sections"],
+            "recommendations": recs[:3] if recs else fallback["recommendations"],
+        }
     except Exception as e:
-        print(f"Quick ATS scoring failed: {e}")
-        return {"total_score": 75, "improvements": ["Improve formatting alignment"]}
+        print(f"[ATS Suggestions] LLM unavailable or malformed JSON ({type(e).__name__}); using deterministic suggestions.")
+        return fallback
+
+
+async def rewrite_resume_sections(
+    current_latex: str,
+    parsed_jd: dict,
+    profile_summary: str,
+    suggestions: dict
+) -> str:
+    """Rewrites only relevant sections of an existing LaTeX resume while preserving all factual data."""
+    prompt = f"""You are ResumeGPT. Refine ONLY the relevant sections (Technical Skills, Projects, or Experience bullets) of the LaTeX resume below to address the ATS gaps.
+
+STRICT RULES:
+1. Preserve the exact LaTeX preamble, header, contact links, and factual candidate history.
+2. NEVER invent technologies, metrics, awards, or experience not present in the Candidate Profile.
+3. Keep the document to 1 page and ensure all &, %, $, #, _ in text are escaped.
+4. Return ONLY valid LaTeX starting with \\documentclass and ending with \\end{{document}}.
+
+Target JD: {parsed_jd.get('role')} | Skills: {json.dumps((parsed_jd.get('skills') or [])[:12])}
+Weak Sections: {json.dumps(suggestions.get('weak_sections', []))}
+Missing Skills to Surface (ONLY if factually in profile): {json.dumps(suggestions.get('missing_skills', []))}
+Recommendations: {json.dumps(suggestions.get('recommendations', []))}
+
+Candidate Profile Facts:
+{(profile_summary or '')[:3500]}
+
+Current LaTeX Resume:
+{current_latex}"""
+    res_text = await safe_groq_completion(
+        model=None,
+        messages=[{"role": "user", "content": prompt}],
+        temperature=0.15,
+        max_tokens=3200
+    )
+    if "</think>" in res_text:
+        res_text = res_text.split("</think>")[-1].strip()
+    if res_text.startswith("```latex"):
+        res_text = res_text[8:]
+    elif res_text.startswith("```"):
+        res_text = res_text[3:]
+    if res_text.endswith("```"):
+        res_text = res_text[:-3]
+    return clean_latex_code(res_text.strip())
+
 
 async def process_job_application(user_id: str, jd_text: str) -> dict:
-    """Executes the entire multi-agent pipeline for a job description."""
-    update_status(user_id, "Initializing", "Retrieving historical career profile and mental models from Hindsight Cloud...")
-    mem_mgr = HindsightMemoryManager()
+    """Executes the multi-agent pipeline with per-user concurrency guard and deterministic ATS optimization."""
+    lock = _get_user_lock(user_id)
+    async with lock:
+        return await _process_job_application_impl(user_id, jd_text)
+
+
+async def _process_job_application_impl(user_id: str, jd_text: str) -> dict:
+    """Internal implementation of the multi-agent pipeline."""
+    update_status(user_id, "Initializing", "Retrieving candidate career profile and preferences from local memory...")
+    mem_mgr = LocalMemoryManager()
     await mem_mgr.initialize_bank()
     
-    # 1. Profile & Memory Agent (Hindsight recall + mental model)
-    memories = await mem_mgr.recall_memories("What are my core skills, experience, and project highlights?", [f"userId:{user_id}"])
+    # 1. Profile & Memory Agent (Local memory recall + preferences)
+    memories = await mem_mgr.recall_memories("What are my core skills, experience, and project highlights?", [f"userId:{user_id}"], user_id=user_id)
     profile_summary = "\n".join(memories)
     
     preferences = await mem_mgr.fetch_user_mental_model(user_id)
     profile_summary += f"\nCandidate Preferences & Observations:\n{preferences}"
     
-    # Retrieve the full, uncompressed static onboarding document directly from Hindsight Cloud
+    # Retrieve the full, uncompressed static onboarding document from local memory
     candidate_name = user_id.capitalize()
     candidate_phone = ""
     candidate_email = "candidate@gmail.com"
@@ -731,9 +918,8 @@ async def process_job_application(user_id: str, jd_text: str) -> dict:
     candidate_github = f"github.com/{user_id}"
     
     try:
-        doc = await mem_mgr.client.documents.get_document(mem_mgr.bank_id, f"{user_id}_onboarding_static")
-        if doc and hasattr(doc, "original_text") and doc.original_text:
-            text = doc.original_text
+        text = await mem_mgr.get_profile_document(user_id)
+        if text:
             # Prepend the raw, uncompressed onboarding doc so the LLM has complete context (projects, experiences like ASKD, etc.)
             profile_summary = f"RAW CANDIDATE PROFILE DETAILS:\n{text}\n\n---\nAdditional Context:\n" + profile_summary
             
@@ -762,7 +948,7 @@ async def process_job_application(user_id: str, jd_text: str) -> dict:
         
 
         
-    # 2. Job Parser Agent (gemma-4-31b-it)
+    # 2. Job Parser Agent
     update_status(user_id, "Parsing JD", "Extracting key role specifications and skill set keywords...")
     parsed_jd = await parse_job_description(jd_text)
     company = parsed_jd.get("company", "Company").replace(" ", "")
@@ -772,7 +958,7 @@ async def process_job_application(user_id: str, jd_text: str) -> dict:
     os.makedirs(output_dir, exist_ok=True)
     os.makedirs(f"{output_dir}/cache", exist_ok=True)
     
-    # 3. Eligibility Agent (gemma-4-31b-it)
+    # 3. Eligibility Agent
     update_status(user_id, "Evaluating Eligibility", "Assessing candidate eligibility and experience alignment...")
     eligibility = await evaluate_eligibility(user_id, parsed_jd, profile_summary)
     
@@ -810,107 +996,168 @@ async def process_job_application(user_id: str, jd_text: str) -> dict:
         json.dump({"profile": profile_summary}, f)
         
     # Run the hiring-agent ResumeEvaluator ONCE on candidate profile to select projects/best skills
-    update_status(user_id, "Hiring Agent Profile Check", "Running hiring-agent on candidate profile to select best projects & highlight strengths...")
+    update_status(user_id, "Hiring Agent Profile Check", "Running profile check to select best projects & highlight strengths...")
     profile_eval_data = evaluate_candidate_profile(profile_summary)
     
-    # Build feedback suggestions from the hiring-agent's profile evaluation
-    feedback = f"Hiring Agent profile suggestions: {', '.join(profile_eval_data.get('improvements', []))}. Deductions to address: {profile_eval_data.get('deductions_reasons', 'none')}"
+    # Build initial feedback suggestions from profile evaluation
+    feedback = f"Profile suggestions: {', '.join(profile_eval_data.get('improvements', []))}. Deductions to address: {profile_eval_data.get('deductions_reasons', 'none')}"
         
-    # 4. Resume Builder Agent (gemma-4-31b-it) + 5. ATS Optimization Agent (Fast Loop)
-    score_threshold = 80
+    # 4. Resume Builder + 5. Deterministic ATS Tailoring Loop (max 3 iterations)
+    score_threshold = 80.0
     max_loops = 3
     current_loop = 0
-    ats_score = 0
     best_score_data = {}
     best_tex = ""
-    
+    current_latex = ""
+    prev_compiled_score = -1.0
+    previous_suggestions = []
+
     while current_loop < max_loops:
-        update_status(user_id, "ATS Optimization", f"Loop {current_loop + 1}/{max_loops} - Generating optimized LaTeX Resume...")
+        update_status(user_id, "ATS Optimization", f"Iteration {current_loop + 1}/{max_loops} - Preparing tailored LaTeX Resume...")
         print(f"ATS Optimization Loop {current_loop + 1}/{max_loops}...")
-        latex_resume = await generate_resume_latex(
-            parsed_jd=parsed_jd,
-            profile_summary=profile_summary,
-            feedback=feedback,
-            candidate_name=candidate_name,
-            candidate_phone=candidate_phone,
-            candidate_email=candidate_email,
-            candidate_linkedin=candidate_linkedin,
-            candidate_github=candidate_github
-        )
-        
+
+        try:
+            if not current_latex:
+                latex_resume = await generate_resume_latex(
+                    parsed_jd=parsed_jd,
+                    profile_summary=profile_summary,
+                    feedback=feedback,
+                    candidate_name=candidate_name,
+                    candidate_phone=candidate_phone,
+                    candidate_email=candidate_email,
+                    candidate_linkedin=candidate_linkedin,
+                    candidate_github=candidate_github
+                )
+            elif "CRITICAL: LaTeX compilation failed" in feedback:
+                latex_resume = await generate_resume_latex(
+                    parsed_jd=parsed_jd,
+                    profile_summary=profile_summary,
+                    feedback=feedback,
+                    candidate_name=candidate_name,
+                    candidate_phone=candidate_phone,
+                    candidate_email=candidate_email,
+                    candidate_linkedin=candidate_linkedin,
+                    candidate_github=candidate_github
+                )
+            else:
+                latex_resume = await rewrite_resume_sections(
+                    current_latex=current_latex,
+                    parsed_jd=parsed_jd,
+                    profile_summary=profile_summary,
+                    suggestions=last_suggestions
+                )
+        except Exception as gen_err:
+            print(f"[Tailoring] LLM resume generation failed ({type(gen_err).__name__}); using deterministic template.")
+            if current_latex:
+                break
+            latex_resume = _build_deterministic_resume_latex(
+                parsed_jd=parsed_jd,
+                profile_summary=profile_summary,
+                candidate_name=candidate_name,
+                candidate_phone=candidate_phone,
+                candidate_email=candidate_email,
+                candidate_linkedin=candidate_linkedin,
+                candidate_github=candidate_github
+            )
+
+        current_latex = latex_resume
+
         # Save LaTeX source
         tex_path = f"{output_dir}/resume.tex"
         with open(tex_path, "w", encoding="utf-8") as f:
             f.write(latex_resume)
-            
-        update_status(user_id, "ATS Optimization", f"Loop {current_loop + 1}/{max_loops} - Compiling and validating LaTeX...")
+
+        update_status(user_id, "ATS Optimization", f"Iteration {current_loop + 1}/{max_loops} - Compiling and validating LaTeX...")
         pdf_path = f"{output_dir}/resume.pdf"
         compile_success, compile_log = await compile_latex_to_pdf_with_log(latex_resume, pdf_path)
-        
+
         if not compile_success:
             print(f"Loop {current_loop + 1} compilation failed. Error log:")
-            # Extract log lines starting with !
             err_lines = [line for line in compile_log.splitlines() if line.strip().startswith("!")]
             err_summary = "\n".join(err_lines[:5]) if err_lines else compile_log[-300:]
             print(err_summary)
-            feedback = f"CRITICAL: LaTeX compilation failed with the following errors:\n{err_summary}\n\nYou MUST fix these LaTeX compilation syntax errors in this loop! Make sure all special characters like &, %, _, $, # are escaped (e.g. use \\&, \\%, \\_, \\$, \\#) and all brackets match."
+            feedback = (
+                f"CRITICAL: LaTeX compilation failed with the following errors:\n{err_summary}\n\n"
+                "Fix these LaTeX syntax errors and escape &, %, _, $, #."
+            )
             current_loop += 1
             continue
-            
-        update_status(user_id, "ATS Optimization", f"Loop {current_loop + 1}/{max_loops} - Scoring resume via quick text evaluator...")
-        # Get quick text-based ATS score
-        quick_score_result = await get_quick_ats_score(latex_resume, parsed_jd)
-        ats_score = quick_score_result.get("total_score", 0)
-        print(f"Loop {current_loop + 1} Fast ATS Score: {ats_score}/100")
-        
-        # Format to match overall evaluation schema
+
+        update_status(user_id, "ATS Optimization", f"Iteration {current_loop + 1}/{max_loops} - Calculating deterministic ATS score...")
+        det_score = await get_quick_ats_score(latex_resume, parsed_jd, jd_text=jd_text)
+        ats_score = float(det_score.get("total_score", 0))
+        print(f"Loop {current_loop + 1} Deterministic ATS Score: {ats_score}/100 | Components: {det_score.get('components')}")
+
         score_data = {
-            "total_score": round(float(ats_score), 1),
+            "total_score": round(ats_score, 1),
             "max_score": 100,
+            "components": det_score.get("components", {}),
+            "matched_keywords": det_score.get("matched_keywords", []),
+            "semantic_matched_keywords": det_score.get("semantic_matched_keywords", []),
+            "missing_keywords": det_score.get("missing_keywords", []),
+            "matched_skills": det_score.get("matched_skills", []),
+            "missing_skills": det_score.get("missing_skills", []),
+            "weak_sections": det_score.get("weak_sections", []),
             "strengths": profile_eval_data.get("strengths", ["Profile matches JD well"]),
-            "improvements": quick_score_result.get("improvements", []),
+            "improvements": det_score.get("improvements", []),
             "bonus": profile_eval_data.get("bonus", 0),
             "deductions": profile_eval_data.get("deductions", 0),
             "deductions_reasons": profile_eval_data.get("deductions_reasons", ""),
-            "raw_evaluation": quick_score_result
+            "raw_evaluation": det_score
         }
-        
-        # Save results if better or first
+
+        # Keep best-scoring compiled resume
         if ats_score > best_score_data.get("total_score", -1):
             best_score_data = score_data
             best_tex = latex_resume
-            
-        # If threshold reached, break
+
+        # Stop if target score reached
         if ats_score >= score_threshold:
-            print("Fast ATS score threshold reached!")
+            print("Target ATS score threshold reached!")
             break
-            
-        # Construct feedback for next iteration
-        feedback = f"ATS Score achieved: {ats_score}/100. Improvements needed: {', '.join(quick_score_result.get('improvements', []))}"
+
+        # Stop if score stopped improving compared to previous compiled version
+        if prev_compiled_score >= 0 and ats_score <= prev_compiled_score:
+            print(f"ATS score stopped improving ({ats_score} <= {prev_compiled_score}); keeping best version ({best_score_data.get('total_score')}).")
+            break
+        prev_compiled_score = ats_score
+
+        # Generate targeted, non-redundant suggestions for next iteration (if more loops remain)
+        if current_loop + 1 < max_loops:
+            last_suggestions = await get_ats_improvement_suggestions(
+                resume_text=latex_resume,
+                parsed_jd=parsed_jd,
+                det_score=det_score,
+                previous_suggestions=previous_suggestions
+            )
+            new_recs = last_suggestions.get("recommendations", [])
+            previous_suggestions.extend(new_recs)
+            feedback = f"ATS Score: {ats_score}/100. Focus on: {'; '.join(new_recs)}"
+
         current_loop += 1
-        
+
     if not best_tex:
-        print("Warning: All optimized LaTeX runs failed to compile. Falling back to raw generated version.")
-        # Re-generate one final time with simple instructions for stability
-        best_tex = await generate_resume_latex(
+        print("Warning: All optimized LaTeX runs failed to compile. Using deterministic resume fallback.")
+        best_tex = _build_deterministic_resume_latex(
             parsed_jd=parsed_jd,
             profile_summary=profile_summary,
-            feedback="CRITICAL: The previous versions failed to compile. Output a completely clean, valid, standard LaTeX document with no complex characters.",
             candidate_name=candidate_name,
             candidate_phone=candidate_phone,
             candidate_email=candidate_email,
             candidate_linkedin=candidate_linkedin,
             candidate_github=candidate_github
         )
+        det_fallback = await get_quick_ats_score(best_tex, parsed_jd, jd_text=jd_text)
         best_score_data = {
-            "total_score": 60.0,
+            "total_score": round(float(det_fallback.get("total_score", 60.0)), 1),
             "max_score": 100,
-            "strengths": ["Basic profile fallback"],
-            "improvements": ["Compile issues prevented optimization"],
+            "components": det_fallback.get("components", {}),
+            "strengths": profile_eval_data.get("strengths", ["Basic profile fallback"]),
+            "improvements": det_fallback.get("improvements", ["Compile issues prevented optimization"]),
             "bonus": 0,
             "deductions": 0,
             "deductions_reasons": "",
-            "raw_evaluation": {}
+            "raw_evaluation": det_fallback
         }
         
     # Finalize best resume files
@@ -935,17 +1182,36 @@ async def process_job_application(user_id: str, jd_text: str) -> dict:
         writer.writerow(["Strengths", "; ".join(best_score_data.get("strengths", []))])
         writer.writerow(["Improvements Needed", "; ".join(best_score_data.get("improvements", []))])
         
-    # 6. Interview Outreach Agent (gemma-4-31b-it)
+    # 6. Interview Outreach Agent
     update_status(user_id, "Outreach & Prep", "Generating custom interview readiness PDF and outreach messages...")
-    prep_latex, outreach_md = await generate_prep_and_outreach(
-        parsed_jd=parsed_jd,
-        profile_summary=profile_summary,
-        candidate_name=candidate_name,
-        candidate_phone=candidate_phone,
-        candidate_email=candidate_email,
-        candidate_linkedin=candidate_linkedin,
-        candidate_github=candidate_github
-    )
+    try:
+        prep_latex, outreach_md = await generate_prep_and_outreach(
+            parsed_jd=parsed_jd,
+            profile_summary=profile_summary,
+            candidate_name=candidate_name,
+            candidate_phone=candidate_phone,
+            candidate_email=candidate_email,
+            candidate_linkedin=candidate_linkedin,
+            candidate_github=candidate_github
+        )
+    except Exception as prep_err:
+        print(f"[Outreach & Prep] LLM unavailable ({type(prep_err).__name__}); using fallback outreach template.")
+        prep_latex = rf"""\documentclass[letterpaper,10pt]{{article}}
+\usepackage[empty]{{fullpage}}
+\begin{{document}}
+\section*{{Interview Readiness: {clean_latex_special_chars(parsed_jd.get('role', 'Role'))} at {clean_latex_special_chars(company)}}}
+Review core requirements: {clean_latex_special_chars(', '.join((parsed_jd.get('skills') or [])[:10]))}.
+Prepare STAR stories for your top projects and practice system design + DSA fundamentals.
+\end{{document}}"""
+        outreach_md = (
+            f"### LinkedIn Connection Note\n"
+            f"Hi! I noticed the {parsed_jd.get('role')} opening at {parsed_jd.get('company')}. "
+            f"My background in {', '.join((parsed_jd.get('skills') or ['software engineering'])[:3])} aligns closely—would love to connect.\n\n"
+            f"### Cold Email\n"
+            f"Subject: Application for {parsed_jd.get('role')} - {candidate_name}\n\n"
+            f"Hi Hiring Team,\n\nI recently applied for the {parsed_jd.get('role')} role at {parsed_jd.get('company')}. "
+            f"You can review my work at {candidate_github}.\n\nBest,\n{candidate_name}\n{candidate_email}\n"
+        )
     
     # Save outreach markdown
     with open(f"{output_dir}/outreach_messages.md", "w", encoding="utf-8") as f:

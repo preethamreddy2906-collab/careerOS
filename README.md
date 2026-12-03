@@ -49,7 +49,7 @@ When a candidate selects a job card and triggers **Apply & Optimize**, the syste
 ```mermaid
 graph TD
     E[Opportunities Board] -->|Selected JD| F[Pre-Router & Complexity Agent]
-    F -->|Load Static Profile| D[(Hindsight Memory Bank)]
+    F -->|Load Static Profile| D[(Local Profile Memory Store)]
     
     F -->|Drafter Agent| G[Gemini 3.1 Flash Lite]
     G -->|Tailored TeX Resume| H[Verifier Agent: Llama 3.3 70B]
@@ -82,8 +82,6 @@ CareerOS stands on the shoulders of the following open-source modules and engine
 * **[python-jobspy](https://github.com/cullenwatson/JobSpy) (JobSpy)**: A robust job scraper library used to query LinkedIn, Indeed, Glassdoor, and ZipRecruiter concurrently.
 * **[job-scout](https://github.com/hitesh222/job-scout)**: Python crawler scripts leveraging Playwright to extract tech jobs and internships from regional portal interfaces (Naukri, Apna, Shine, Foundit).
 * **[jobbot](https://github.com/hitesh222/jobbot)**: Automated resume compilation utilities, cover letter generation scripts, and headless portal apply automation.
-* **[cascadeflow](https://github.com/Google/cascadeflow)**: Google's LLM orchestration framework used to route Drafter-Verifier agent execution.
-* **[hindsight](https://github.com/Google/hindsight)**: A vector memory layer providing persistence and structured retrieval for the candidate's factual memory bank.
 
 ---
 
@@ -123,7 +121,6 @@ CareerOS stands on the shoulders of the following open-source modules and engine
    ```env
    GROQ_API_KEY=your_groq_api_key_here
    GEMINI_API_KEY=your_gemini_api_key_here
-   HINDSIGHT_API_KEY=your_hindsight_api_key_here
    AGENTMAIL_API_KEY=your_agentmail_api_key_here
    AGENTMAIL_INBOX_ID=your_agentmail_inbox_id_here
    ```
@@ -153,8 +150,6 @@ CareerOS stands on the shoulders of the following open-source modules and engine
    Create a `.env.local` file:
    ```env
    NEXT_PUBLIC_API_BASE=http://localhost:8000
-   NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
-   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_supabase_key
    ```
 4. Run the Next.js development server:
    ```bash
@@ -166,7 +161,7 @@ CareerOS stands on the shoulders of the following open-source modules and engine
 
 ## 🖥️ Usage Guide
 
-1. **Profile Ingestion**: Enter your basic onboarding information and paste your GitHub, LeetCode, or LinkedIn profiles. CareerOS crawls your digital presence, filters template code, and synthesizes your Hindsight Memory.
+1. **Profile Ingestion**: Enter your basic onboarding information and paste your GitHub, LeetCode, or LinkedIn profiles. CareerOS crawls your digital presence, filters template code, and synthesizes your local Profile Memory.
 2. **Opportunities Board**: View daily internships. Star the jobs you like. Starred jobs are preserved during daily cleanup runs.
 3. **8:00 AM Daily Run**: The system wakes up at 8 AM, clears non-starred jobs, scrapes fresh leads, compiles the Top 10 matches, and sends you an email digest with an attached CSV sheet via AgentMail.
 4. **Manual Run & Test Email**: Force a fresh scrape using the frontend trigger, or click the "Test Email" button to immediately receive your compiled spreadsheet without scraping again.

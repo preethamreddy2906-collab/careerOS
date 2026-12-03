@@ -5,7 +5,7 @@ export interface MarkdownSection {
   content: string;
 }
 
-// Splits the Hindsight candidate profile markdown by its headers into separate card sections
+// Splits the candidate profile markdown by its headers into separate card sections
 export function splitProfileMarkdown(md: string): MarkdownSection[] {
   if (!md) return [];
   const sections: MarkdownSection[] = [];

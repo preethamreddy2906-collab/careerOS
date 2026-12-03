@@ -1,0 +1,19 @@
+{
+  "users": {
+    "preethamreddy2906@gmail.com": {
+      "email": "preethamreddy2906@gmail.com",
+      "user_id": "preethamreddy2906",
+      "salt": "5b267bc9860c7e91c9c7ea1692814125",
+      "password_hash": "03313f65d9b211b19ecd1b3db84127e7f5edf9dbf80a63685256f9e16101312f",
+      "created_at": "2026-12-03T19:12:34.601817"
+    },
+    "preethamreddy29@gmail.com": {
+      "email": "preethamreddy29@gmail.com",
+      "user_id": "preethamreddy29",
+      "salt": "74b6882b97681b690c17850602739b5c",
+      "password_hash": "848d00eaf33125597a8f040a880c70c83a5b8d44194646715f32dd9e45f84f40",
+      "created_at": "2026-12-03T20:49:29.190602"
+    }
+  },
+  "sessions": {}
+}

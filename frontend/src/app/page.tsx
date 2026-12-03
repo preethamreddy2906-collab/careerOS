@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { createClient } from "@/utils/supabase/client";
+import { AuthUser, getSession, onAuthChange, signOut } from "@/utils/auth";
 
 interface Job {
   id: string;
@@ -65,18 +65,18 @@ export default function Home() {
   const [formStep, setFormStep] = useState<"basics" | "crawlers" | "resume">("basics");
 
   // Onboarding Form State
-  const [userId, setUserId] = useState("karthikeya");
-  const [name, setName] = useState("Karthikeya");
-  const [email, setEmail] = useState("karthikeya.maddi3342@gmail.com");
-  const [phone, setPhone] = useState("6301893787");
-  const [github, setGithub] = useState("https://github.com/karthikeya3342");
-  const [leetcode, setLeetcode] = useState("https://leetcode.com/karthikeya3342");
-  const [codeforces, setCodeforces] = useState("https://codeforces.com/profile/karthikeya3342");
-  const [codechef, setCodechef] = useState("https://www.codechef.com/users/karthikeya3342");
-  const [linkedin, setLinkedin] = useState("https://www.linkedin.com/in/venkata-sai-karthikeya-maddi-ab4433315");
-  const [portfolio, setPortfolio] = useState("https://portfolio-karthikeya3342.vercel.app/");
-  const [education, setEducation] = useState("B.Tech in Computer Science and Engineering, IIITDM Kurnool (Minor: Robotics & Automation, Class of 2028)");
-  const [cgpa, setCgpa] = useState("CPI: 8.97/10.0 (after 4 semesters)");
+  const [userId, setUserId] = useState("preetham");
+  const [name, setName] = useState("preetham");
+  const [email, setEmail] = useState("preethamreddy2906@gmail.com");
+  const [phone, setPhone] = useState("8074599757");
+  const [github, setGithub] = useState("https://github.com/preethamreddy2906-collab");
+  const [leetcode, setLeetcode] = useState("https://leetcode.com/u/exPvgFcTX3/");
+  const [codeforces, setCodeforces] = useState("https://codeforces.com/profile/preetham_reddy29");
+  const [codechef, setCodechef] = useState("https://www.codechef.com/users/preetham_2906");
+  const [linkedin, setLinkedin] = useState("https://www.linkedin.com/in/katreddy-preetham-reddy/");
+  const [portfolio, setPortfolio] = useState("");
+  const [education, setEducation] = useState("B.Tech in Computer Science and Engineering, IIITDM Kurnool (Class of 2028)");
+  const [cgpa, setCgpa] = useState("CPI: 8.62/10.0 (after 4 semesters)");
   const [experience, setExperience] = useState("");
   const [previousResumeText, setPreviousResumeText] = useState("");
   const [onboardStatus, setOnboardStatus] = useState("");
@@ -84,53 +84,52 @@ export default function Home() {
   const [manualJdText, setManualJdText] = useState("");
   const [isSubmittingManualJd, setIsSubmittingManualJd] = useState(false);
 
-  // Supabase client and session state
-  const supabase = createClient();
-  const [user, setUser] = useState<any>(null);
+  // Local session state
+  const [user, setUser] = useState<AuthUser | null>(null);
 
   useEffect(() => {
-    const saveSupabaseEmail = async (email: string, uId: string) => {
+    const saveUserEmail = async (userEmail: string, uId: string) => {
       try {
         await fetch(`${API_BASE}/api/user/save-email`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, user_id: uId })
+          body: JSON.stringify({ email: userEmail, user_id: uId })
         });
       } catch (e) {
         console.error("Failed to save email:", e);
       }
     };
 
-    // Check active session
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setUser(session?.user ?? null);
-      if (session?.user) {
-        const emailPrefix = session.user.email?.split("@")[0] || "karthikeya";
+    // Check active local session
+    getSession().then((sessionUser) => {
+      setUser(sessionUser);
+      if (sessionUser) {
+        const emailPrefix = sessionUser.user_id || sessionUser.email?.split("@")[0] || "preetham";
         setUserId(emailPrefix);
-        setEmail(session.user.email || "");
+        setEmail(sessionUser.email || "");
         setActiveTab("profile");
-        if (session.user.email) {
-          saveSupabaseEmail(session.user.email, emailPrefix);
+        if (sessionUser.email) {
+          saveUserEmail(sessionUser.email, emailPrefix);
         }
       }
     });
 
-    // Listen for auth changes
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      setUser(session?.user ?? null);
-      if (session?.user) {
-        const emailPrefix = session.user.email?.split("@")[0] || "karthikeya";
+    // Listen for local auth changes
+    const unsubscribe = onAuthChange((sessionUser) => {
+      setUser(sessionUser);
+      if (sessionUser) {
+        const emailPrefix = sessionUser.user_id || sessionUser.email?.split("@")[0] || "preetham";
         setUserId(emailPrefix);
-        setEmail(session.user.email || "");
-        if (session.user.email) {
-          saveSupabaseEmail(session.user.email, emailPrefix);
+        setEmail(sessionUser.email || "");
+        if (sessionUser.email) {
+          saveUserEmail(sessionUser.email, emailPrefix);
         }
       } else {
-        setUserId("karthikeya"); // reset to default candidate ID
+        setUserId("preetham"); // reset to default candidate ID
       }
     });
 
-    return () => subscription.unsubscribe();
+    return () => unsubscribe();
   }, []);
 
   // Job Search State
@@ -328,7 +327,7 @@ export default function Home() {
     }
   };
 
-  // Fetch Hindsight memory profile
+  // Fetch candidate memory profile
   const fetchProfile = async () => {
     setIsLoadingProfile(true);
     try {
@@ -342,7 +341,7 @@ export default function Home() {
           profile_summary: data.profile_summary,
           preferences: data.preferences
         });
-        triggerToast("Factual Profile recalled from Hindsight.", "success");
+        triggerToast("Factual Profile recalled from local memory.", "success");
       } else {
         setLoadedProfile(null);
         triggerToast("No stored profile found for Candidate ID.", "warning");
@@ -359,14 +358,44 @@ export default function Home() {
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+
+    const isPdf = file.name.toLowerCase().endsWith(".pdf") || file.type === "application/pdf";
     const reader = new FileReader();
-    reader.onload = (event) => {
-      const text = event.target?.result as string;
-      setPreviousResumeText(text);
-      triggerToast(`Loaded ${file.name} successfully. Check Step 3.`, "success");
-      setFormStep("resume");
-    };
-    reader.readAsText(file);
+
+    if (isPdf) {
+      reader.onload = async (event) => {
+        const dataUrl = event.target?.result as string;
+        try {
+          triggerToast(`Extracting text from ${file.name}...`, "info");
+          const res = await fetch(`${API_BASE}/api/parse-resume-pdf`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              filename: file.name,
+              content_base64: dataUrl
+            })
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            throw new Error(data.detail || "Failed to parse PDF.");
+          }
+          setPreviousResumeText(data.text || "");
+          triggerToast(`Extracted text from ${file.name}. Check Step 3.`, "success");
+          setFormStep("resume");
+        } catch (err: any) {
+          triggerToast(`PDF extraction error: ${err.message}`, "error");
+        }
+      };
+      reader.readAsDataURL(file);
+    } else {
+      reader.onload = (event) => {
+        const text = event.target?.result as string;
+        setPreviousResumeText(text);
+        triggerToast(`Loaded ${file.name} successfully. Check Step 3.`, "success");
+        setFormStep("resume");
+      };
+      reader.readAsText(file);
+    }
   };
 
   useEffect(() => {
@@ -453,7 +482,7 @@ export default function Home() {
       });
       const data = await res.json();
       if (data.status === "success") {
-        setOnboardStatus("SUCCESS: Profile synthesized successfully!\nRecalling memory from Hindsight Cloud...");
+        setOnboardStatus("SUCCESS: Profile synthesized successfully!\nRecalling memory from local profile store...");
         triggerToast("Profile synthesized & synced!", "success");
         setTimeout(() => {
           fetchProfile();
@@ -517,7 +546,7 @@ export default function Home() {
           ...prev,
           "SYSTEM: LaTeX compile verified on TeXLive.net API (PDF starts with %PDF).",
           `SUCCESS: ATS Optimization completed! ATS score: ${data.ats_score}/100.`,
-          "SYSTEM: Saving success event tag to Hindsight Cloud memory."
+          "SYSTEM: Saving success event tag to local memory store."
         ]);
         triggerToast(`Applied successfully! Score: ${data.ats_score}%`, "success");
         fetchApplications();
@@ -595,7 +624,7 @@ export default function Home() {
           ...prev,
           "SYSTEM: LaTeX compile verified on TeXLive.net API (PDF starts with %PDF).",
           `SUCCESS: ATS Optimization completed! ATS score: ${data.ats_score}/100.`,
-          "SYSTEM: Saving success event tag to Hindsight Cloud memory."
+          "SYSTEM: Saving success event tag to local memory store."
         ]);
         triggerToast(`Applied successfully! Score: ${data.ats_score}%`, "success");
         setManualJdText("");
@@ -805,7 +834,7 @@ export default function Home() {
                     ✓ <strong className="text-navy">XYZ Tailoring Matrix</strong>: Formulate bullet points using Google's formula (<em>Accomplished [X] as measured by [Y] by doing [Z]</em>).
                   </p>
                   <p>
-                    ✓ <strong className="text-navy">Hindsight Memory Integration</strong>: Syncs candidate profiles, crawl socials, and retains memory banks semantically.
+                    ✓ <strong className="text-navy">Persistent Profile Memory</strong>: Syncs candidate profiles, crawls socials, and retains structured career context locally.
                   </p>
                   <p>
                     ✓ <strong className="text-navy">ATS Feedback Loop</strong>: Verifier agent scores CV matches and passes optimization feedback back to the Drafter.
@@ -935,8 +964,8 @@ export default function Home() {
           <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {
-                title: "Social Crawlers & Hindsight Sync",
-                desc: "Indices public commits, LeetCode rank progress, and Codeforces handles. Builds and compiles comprehensive personal history summaries stored securely in hindsight vector databases.",
+                title: "Social Crawlers & Profile Sync",
+                desc: "Indexes public commits, LeetCode rank progress, and Codeforces handles. Builds and compiles comprehensive personal history summaries stored securely in the local profile memory store.",
                 tag: "Ingestion"
               },
               {
@@ -974,9 +1003,9 @@ export default function Home() {
                 "Next.js 16 (React 19 App)",
                 "FastAPI / Python 3.10",
                 "Gemini 3.1 Flash Lite (Drafter)",
-                "Llama-3.3-70B-Versatile (Verifier)",
-                "Hindsight Cloud (Vector DB)",
-                "Cascadeflow Orchestrator",
+                "qwen/qwen3.8-27b (Verifier)",
+                "Local Profile Memory Store",
+                "Multi-Agent Pipeline Orchestrator",
                 "Tailwind CSS v4"
               ].map((tech, i) => (
                 <span key={i} className="bg-antiwhite border-2 border-navy text-navy text-[10px] font-black uppercase px-3 py-1.5 shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,1)]">
@@ -1004,8 +1033,8 @@ export default function Home() {
                   a: "To ensure high alignment, the Drafter Agent generates resume bullets based on candidate details and target JDs. The Verifier Agent compiles and runs a semantic ATS evaluation match scoring loop. If the alignment score is below 80/100, the Verifier generates a feedback JSON containing structural gaps, sending it back to the Drafter for iterative refinement (max 3 loops)."
                 },
                 {
-                  q: "How does Hindsight Vector Memory retrieve records?",
-                  a: "During onboarding, candidate details and crawled repositories are synthesized and saved in the Hindsight Cloud Vector DB. When you request optimization, the orchestrator queries Hindsight with job description keywords, retrieving only the most semantically relevant projects and experiences so the Drafter stays within context length limits while highlighting your best matching accomplishments."
+                  q: "How does Profile Memory store and retrieve records?",
+                  a: "During onboarding, candidate details and crawled repositories are synthesized and saved in the local profile memory store. When you request optimization, the orchestrator loads your stored career profile and application preferences so the Drafter has full context to highlight your best matching accomplishments."
                 }
               ].map((faq, i) => {
                 const isFaqExpanded = expandedFaq === i;
@@ -1097,7 +1126,7 @@ export default function Home() {
           )}
           <button 
             onClick={async () => {
-              await supabase.auth.signOut();
+              await signOut();
               setActiveTab("landing");
               triggerToast("Signed out successfully.", "success");
             }}

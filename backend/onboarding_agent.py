@@ -5,15 +5,15 @@ import httpx
 from bs4 import BeautifulSoup
 from groq import Groq
 from dotenv import load_dotenv
-from hindsight_helper import HindsightMemoryManager
+from memory_store import LocalMemoryManager
 
 # Load dotenv
 load_dotenv()
 
-# Initialize Groq client
+# Initialize Groq client if API key is configured
 groq_key = os.getenv("GROQ_API_KEY")
-groq_client = Groq(api_key=groq_key)
-WORKHORSE_MODEL = "llama-3.3-70b-versatile"
+groq_client = Groq(api_key=groq_key) if groq_key else None
+WORKHORSE_MODEL = "qwen/qwen3.8-27b"
 
 def extract_username(url: str, domain: str) -> str:
     if not url:
@@ -313,30 +313,49 @@ Include:
 - Real-world accomplishments/challenges mentioned.
 Provide a concise but detailed technical summary. Do not use generic filler words.
 """
-    for attempt in range(4):
-        try:
-            loop = asyncio.get_event_loop()
-            completion = await loop.run_in_executor(
-                None,
-                lambda: groq_client.chat.completions.create(
-                    model="qwen/qwen3.6-27b",
+    if groq_client is not None:
+        for attempt in range(3):
+            try:
+                completion = await asyncio.to_thread(
+                    groq_client.chat.completions.create,
+                    model="qwen/qwen3.8-27b",
                     messages=[{"role": "user", "content": prompt}],
-                    temperature=0.1
+                    temperature=0.1,
+                    max_tokens=350
                 )
-            )
-            summary = completion.choices[0].message.content.strip()
-            return clean_think_blocks(summary)
+                summary = completion.choices[0].message.content.strip()
+                return clean_think_blocks(summary)
+            except Exception as e:
+                print(f"Error summarizing README for {name} via Groq (attempt {attempt+1}/3): {e}")
+                if attempt < 2:
+                    await asyncio.sleep(2.0 * (attempt + 1))
+
+    # Fallback to Gemini REST API if Groq is unavailable or rate-limited
+    gemini_key = os.getenv("GEMINI_API_KEY")
+    if gemini_key:
+        try:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key={gemini_key}"
+            async with httpx.AsyncClient(timeout=60.0) as client:
+                resp = await client.post(
+                    url,
+                    json={
+                        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                        "generationConfig": {"temperature": 0.1, "maxOutputTokens": 500}
+                    },
+                    headers={"Content-Type": "application/json"}
+                )
+                resp.raise_for_status()
+                parts = resp.json()["candidates"][0]["content"]["parts"]
+                text = "".join(p.get("text", "") for p in parts if not p.get("thought", False))
+                return clean_think_blocks(text.strip())
         except Exception as e:
-            print(f"Error summarizing README for {name} via Groq (attempt {attempt+1}/4): {e}")
-            if attempt < 3:
-                await asyncio.sleep(2.0 * (attempt + 1))
-            else:
-                return f"README content preview (auto-extracted):\n{readme[:1000]}"
-    return "README available but failed to summarize."
+            print(f"Error summarizing README for {name} via Gemini fallback: {e}")
+
+    return f"README content preview (auto-extracted):\n{readme[:1000]}"
 
 
 async def synthesize_profile(profile_data: dict, raw_github_context: str, contrib_context: str, portfolio_context: str) -> str:
-    """Uses Groq llama-3.3-70b-versatile to synthesize a clean, structured Markdown profile."""
+    """Uses Groq qwen/qwen3.8-27b to synthesize a clean, structured Markdown profile."""
     prompt = f"""
 You are an expert profile synthesizer. Your job is to take raw, crawled candidate data, manual form inputs, and previous resume text, and compile them into a unified, clean, highly structured Markdown profile.
 This profile will be saved as the single source of truth in the candidate's database and will be used to generate their professional resumes.
@@ -351,16 +370,16 @@ Candidate Inputs:
 - CGPA: {profile_data.get('cgpa')}
 - Manual Experience Statement: {profile_data.get('experience')}
 - Paste of Previous Resume/Details:
-{profile_data.get('previous_resume_text')}
+{(profile_data.get('previous_resume_text') or '')[:10000]}
 
 Portfolio Scrapes:
 {portfolio_context[:2000] if portfolio_context else "No portfolio site details."}
 
 GitHub Context (Verified Personal Repositories):
-{raw_github_context}
+{raw_github_context[:12000]}
 
 GitHub Context (Verified Collaborative Contributions):
-{contrib_context if contrib_context else "No external contributions found."}
+{contrib_context[:3000] if contrib_context else "No external contributions found."}
 
 Other Coding Profiles:
 - LeetCode Solved: {profile_data.get('leetcode', {}).get('total_solved', 'N/A')} | Ranking: {profile_data.get('leetcode', {}).get('ranking', 'N/A')}
@@ -435,28 +454,50 @@ CRITICAL DIRECTIVES FOR VERBATIM PRESERVATION & MERGING:
 
 Ensure that all information is completely truthful, derived from the input data, preserves every technical detail and metric, and is formatted professionally.
 """
-    for attempt in range(4):
-        try:
-            loop = asyncio.get_event_loop()
-            completion = await loop.run_in_executor(
-                None,
-                lambda: groq_client.chat.completions.create(
+    if groq_client is not None:
+        for attempt in range(3):
+            try:
+                completion = await asyncio.to_thread(
+                    groq_client.chat.completions.create,
                     model=WORKHORSE_MODEL,
                     messages=[{"role": "user", "content": prompt}],
-                    temperature=0.1
+                    temperature=0.1,
+                    max_tokens=2048
                 )
-            )
-            summary = completion.choices[0].message.content.strip()
-            return clean_think_blocks(summary)
+                summary = completion.choices[0].message.content.strip()
+                return clean_think_blocks(summary)
+            except Exception as e:
+                print(f"Error synthesizing profile via Groq (attempt {attempt+1}/3): {e}")
+                if "413" in str(e) or "Request too large" in str(e):
+                    break
+                if attempt < 2:
+                    await asyncio.sleep(2.0 * (attempt + 1))
+
+    gemini_key = os.getenv("GEMINI_API_KEY")
+    if gemini_key:
+        try:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent?key={gemini_key}"
+            async with httpx.AsyncClient(timeout=120.0) as client:
+                resp = await client.post(
+                    url,
+                    json={
+                        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                        "generationConfig": {"temperature": 0.1, "maxOutputTokens": 4000}
+                    },
+                    headers={"Content-Type": "application/json"}
+                )
+                resp.raise_for_status()
+                parts = resp.json()["candidates"][0]["content"]["parts"]
+                text = "".join(p.get("text", "") for p in parts if not p.get("thought", False))
+                return clean_think_blocks(text.strip())
         except Exception as e:
-            print(f"Error synthesizing profile (attempt {attempt+1}/4): {e}")
-            await asyncio.sleep(2.0 * (attempt + 1))
-            
+            print(f"Error synthesizing profile via Gemini fallback: {e}")
+
     return f"# Candidate Details\n- **Name**: {profile_data.get('name')}\n- **Email**: {profile_data.get('email')}"
 
 
 async def run_onboarding_pipeline(user_id: str, urls: dict) -> dict:
-    """Runs all profile fetches and compiles the structured Career Vector, saving it to Hindsight Cloud."""
+    """Runs all profile fetches and compiles the structured Career Vector, saving it to local memory."""
     tasks = []
     keys = []
     
@@ -545,9 +586,9 @@ async def run_onboarding_pipeline(user_id: str, urls: dict) -> dict:
         portfolio_context=portfolio_content
     )
     
-    # Store directly in Hindsight Cloud
-    print(f"Saving synthesized career profile to Hindsight Cloud for user {user_id}...")
-    mem_mgr = HindsightMemoryManager()
+    # Store in local memory store
+    print(f"Saving synthesized career profile to local memory for user {user_id}...")
+    mem_mgr = LocalMemoryManager()
     await mem_mgr.initialize_bank()
     
     # Retain the Static Profile (now synthesized and structured)

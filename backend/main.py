@@ -2,6 +2,9 @@ import os
 import glob
 import csv
 import json
+import hmac
+import hashlib
+import secrets
 import asyncio
 import base64
 import urllib.request
@@ -9,7 +12,7 @@ from contextlib import asynccontextmanager
 from datetime import datetime
 from dotenv import load_dotenv
 load_dotenv()
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Header, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel
@@ -220,6 +223,131 @@ class ScrapeRequest(BaseModel):
 class SaveEmailRequest(BaseModel):
     email: str
     user_id: str
+
+class AuthRequest(BaseModel):
+    email: str
+    password: str
+
+class ParsePdfRequest(BaseModel):
+    filename: str
+    content_base64: str
+
+
+@app.post("/api/parse-resume-pdf")
+def parse_resume_pdf(payload: ParsePdfRequest):
+    try:
+        import io
+        from pypdf import PdfReader
+
+        raw_b64 = payload.content_base64
+        if "," in raw_b64:
+            raw_b64 = raw_b64.split(",", 1)[1]
+        pdf_bytes = base64.b64decode(raw_b64)
+        reader = PdfReader(io.BytesIO(pdf_bytes))
+        pages_text = [page.extract_text() or "" for page in reader.pages]
+        extracted = "\n\n".join(t.strip() for t in pages_text if t.strip())
+        if not extracted:
+            raise HTTPException(status_code=400, detail="Could not extract readable text from this PDF.")
+        return {"status": "success", "text": extracted}
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"PDF parsing failed: {e}")
+
+
+_AUTH_DB_PATH = os.path.join(backend_dir, "users_auth.json")
+
+
+def _load_auth_db() -> Dict:
+    if os.path.exists(_AUTH_DB_PATH):
+        try:
+            with open(_AUTH_DB_PATH, "r", encoding="utf-8") as f:
+                data = json.load(f)
+                if isinstance(data, dict):
+                    data.setdefault("users", {})
+                    data.setdefault("sessions", {})
+                    return data
+        except Exception:
+            pass
+    return {"users": {}, "sessions": {}}
+
+
+def _save_auth_db(data: Dict) -> None:
+    with open(_AUTH_DB_PATH, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2)
+
+
+def _hash_password(password: str, salt: str) -> str:
+    return hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt.encode("utf-8"), 100_000).hex()
+
+
+@app.post("/api/auth/signup")
+def auth_signup(payload: AuthRequest):
+    email = payload.email.strip().lower()
+    password = payload.password
+    if not email or "@" not in email:
+        raise HTTPException(status_code=400, detail="Please enter a valid email address.")
+    if len(password) < 6:
+        raise HTTPException(status_code=400, detail="Password must be at least 6 characters.")
+
+    db = _load_auth_db()
+    if email in db["users"]:
+        raise HTTPException(status_code=400, detail="An account with this email already exists.")
+
+    salt = secrets.token_hex(16)
+    user_id = email.split("@")[0] or "candidate"
+    db["users"][email] = {
+        "email": email,
+        "user_id": user_id,
+        "salt": salt,
+        "password_hash": _hash_password(password, salt),
+        "created_at": datetime.now().isoformat(),
+    }
+    token = secrets.token_urlsafe(32)
+    db["sessions"][token] = {"email": email, "user_id": user_id}
+    _save_auth_db(db)
+    return {"status": "success", "token": token, "user": {"email": email, "user_id": user_id}}
+
+
+@app.post("/api/auth/login")
+def auth_login(payload: AuthRequest):
+    email = payload.email.strip().lower()
+    password = payload.password
+    db = _load_auth_db()
+    record = db["users"].get(email)
+    if not record:
+        raise HTTPException(status_code=401, detail="Invalid email or password.")
+
+    expected_hash = _hash_password(password, record["salt"])
+    if not hmac.compare_digest(expected_hash, record["password_hash"]):
+        raise HTTPException(status_code=401, detail="Invalid email or password.")
+
+    token = secrets.token_urlsafe(32)
+    user_obj = {"email": record["email"], "user_id": record["user_id"]}
+    db["sessions"][token] = user_obj
+    _save_auth_db(db)
+    return {"status": "success", "token": token, "user": user_obj}
+
+
+@app.get("/api/auth/session")
+def auth_session(authorization: Optional[str] = Header(default=None)):
+    if not authorization or not authorization.startswith("Bearer "):
+        return {"user": None}
+    token = authorization.split(" ", 1)[1].strip()
+    db = _load_auth_db()
+    user_obj = db["sessions"].get(token)
+    return {"user": user_obj}
+
+
+@app.post("/api/auth/logout")
+def auth_logout(authorization: Optional[str] = Header(default=None)):
+    if authorization and authorization.startswith("Bearer "):
+        token = authorization.split(" ", 1)[1].strip()
+        db = _load_auth_db()
+        if token in db["sessions"]:
+            del db["sessions"][token]
+            _save_auth_db(db)
+    return {"status": "success"}
 
 @app.post("/api/onboard")
 async def onboard_user(payload: OnboardRequest):
@@ -490,22 +618,20 @@ def get_pipeline_status(user_id: str):
 
 @app.get("/api/profile/{user_id}")
 async def get_user_profile(user_id: str):
-    from hindsight_helper import HindsightMemoryManager
-    mem_mgr = HindsightMemoryManager()
+    from memory_store import LocalMemoryManager
+    mem_mgr = LocalMemoryManager()
     await mem_mgr.initialize_bank()
     try:
         profile_text = ""
         # Attempt to get the full onboarding static document directly
         try:
-            doc = await mem_mgr.client.documents.get_document(mem_mgr.bank_id, f"{user_id}_onboarding_static")
-            if doc and hasattr(doc, "original_text") and doc.original_text:
-                profile_text = doc.original_text
+            profile_text = await mem_mgr.get_profile_document(user_id)
         except Exception as e:
-            print(f"Direct get_document failed for {user_id}_onboarding_static: {e}")
+            print(f"Direct get_profile_document failed for {user_id}: {e}")
 
-        # Fallback to semantic query if direct fetch didn't yield result
+        # Fallback to memory recall if direct fetch didn't yield result
         if not profile_text:
-            memories = await mem_mgr.recall_memories("What is my core career profile?", [f"userId:{user_id}"])
+            memories = await mem_mgr.recall_memories("What is my core career profile?", [f"userId:{user_id}"], user_id=user_id)
             for m in memories:
                 if "Candidate Static Profile:" in m:
                     profile_text = m

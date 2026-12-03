@@ -56,7 +56,7 @@ def initialize_llm_provider(model_name: str) -> Any:
                 temperature = options.get("temperature", 0.1)
 
             if is_extraction:
-                # Fast route: Groq llama-3.3-70b-versatile for simple parsing
+                # Fast route: Groq qwen/qwen3.8-27b for simple parsing
                 try:
                     from groq import Groq
                     groq_key = os.environ.get("GROQ_API_KEY")
@@ -64,7 +64,7 @@ def initialize_llm_provider(model_name: str) -> Any:
                     for attempt in range(3):
                         try:
                             completion = client.chat.completions.create(
-                                model="llama-3.3-70b-versatile",
+                                model="qwen/qwen3.8-27b",
                                 messages=messages,
                                 temperature=temperature
                             )

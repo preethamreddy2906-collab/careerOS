@@ -119,7 +119,7 @@ async def test():
             api_key=os.getenv("GEMINI_API_KEY")
         ),
         ModelConfig(
-            name="llama-3.3-70b-versatile",
+            name="qwen/qwen3.8-27b",
             provider="groq",
             cost=0.00015,
             api_key=os.getenv("GROQ_API_KEY")
